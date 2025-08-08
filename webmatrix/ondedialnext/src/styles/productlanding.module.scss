@@ -1,0 +1,86 @@
+.container {
+  color: #333;
+  max-width: 1200px;
+  margin: auto;
+  padding-top: 82px;
+  margin-bottom: 40px;
+  .breadcrumb {
+    display: block;
+    ul {
+      display: flex;
+      list-style: none;
+      flex-wrap: wrap;
+      margin: 0;
+      padding: 0;
+      gap: 5px;
+      align-items: center;
+      li {
+        display: inline-block;
+        a {
+          display: flex;
+          text-decoration: none;
+          font-size: 14px;
+          color: #000;
+          align-items: center;
+          gap: 5px;
+          i {
+            font-size: 12px;
+          }
+        }
+      }
+      span {
+        font-size: 14px;
+        color: #000;
+        font-weight: 500;
+      }
+    }
+  }
+
+  .mainHeading {
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: #222;
+  }
+
+  .divide {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-top: 40px;
+    flex-wrap: wrap;
+    .leftside {
+      width: 25%;
+    }
+    .rightside {
+      display: block;
+      width: 73%;
+    }
+  }
+}
+
+@media only screen and (max-width: 768px) and (min-width: 360px) {
+  .container {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    padding: 0px 10px;
+    padding-top: 88px;
+    .divide {
+      margin-top: 20px;
+      .rightside {
+        width: 100%;
+      }
+      .leftside {
+        width: 100%;
+        display: block;
+      }
+    }
+  }
+}
+
+@media only screen and (max-width: 900px) and (min-width: 769px) {
+}
+
+@media only screen and (max-width: 1299px) and (min-width: 901px) {
+}

@@ -20,7 +20,7 @@ const ListingLanding = ({ slug }) => {
   }, [slug]);
 
   return (
-    <div className="mt-9">
+    <div className="mt-16">
       <BusinessListing data={data} />
     </div>
   );

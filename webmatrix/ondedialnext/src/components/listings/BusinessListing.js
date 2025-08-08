@@ -330,6 +330,32 @@ const BusinessListing = ({ data }) => {
           </div>
 
           {/* Sidebar */}
+          <div className="lg:col-span-1 space-y-6 mt-8">
+            {/* Boost Visibility */}
+            {/* <div className="bg-gradient-to-br from-orange-400 to-pink-500 rounded-lg p-6 text-white relative overflow-hidden">
+              <div className="relative z-10">
+                <h3 className="text-2xl font-bold mb-2">
+                  Boost YOUR Visibility
+                </h3>
+                <button className="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition-colors font-medium">
+                  Post Business
+                </button>
+              </div>
+            </div> */}
+
+            {/* Claim Business */}
+            {/* <div className="bg-blue-600 rounded-lg p-6 text-white">
+              <div className="flex items-center justify-center w-12 h-12 bg-white bg-opacity-20 rounded-lg mb-4">
+                <CheckCircle className="w-6 h-6" />
+              </div>
+              <h3 className="text-xl font-bold mb-2">
+                Claim Your Business Listing Today!
+              </h3>
+              <button className="bg-yellow-500 text-yellow-900 px-4 py-2 rounded-lg hover:bg-yellow-400 transition-colors font-medium w-full">
+                Claim Now
+              </button>
+            </div> */}
+          </div>
         </div>
       </div>
     </div>

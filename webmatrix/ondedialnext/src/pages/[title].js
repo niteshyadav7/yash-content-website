@@ -40,14 +40,6 @@ export async function getServerSideProps({ params }) {
 export default function PageByTitle({ pageData }) {
   return (
     <>
-      {/* <head>
-        <title>{pageData.meta_title || pageData.title} | One Dial</title>
-        <meta
-          name="description"
-          content={pageData.meta_description || `About ${pageData.title}`}
-        />
-        <meta name="keywords" content={pageData.title} />
-      </head> */}
       <StaticPages title={pageData.title} content={pageData.content} />
     </>
   );

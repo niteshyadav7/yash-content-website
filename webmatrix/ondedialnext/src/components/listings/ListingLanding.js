@@ -10,8 +10,8 @@ const ListingLanding = ({ slug }) => {
     const res = await axios(
       `https://backend.onedialusa.com/api/listings/${slug}`
     );
-    const result = res.data.listing;
-    console.log(result);
+    const result = res.data?.listing;
+    // console.log(result);
     setData(result);
   };
   useEffect(() => {
@@ -20,7 +20,7 @@ const ListingLanding = ({ slug }) => {
   }, [slug]);
 
   return (
-    <div className="mt-16">
+    <div className="mt-14">
       <BusinessListing data={data} />
     </div>
   );

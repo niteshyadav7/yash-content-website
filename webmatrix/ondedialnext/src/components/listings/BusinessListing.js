@@ -24,6 +24,8 @@ import {
   Twitter,
   Linkedin,
 } from "lucide-react";
+import ProductReview from "./ProductReview ";
+import PhotoSlider from "./PhotoSlider";
 
 const BusinessListing = () => {
   const [activeTab, setActiveTab] = useState("Description");
@@ -97,257 +99,11 @@ At the heart of its operations is a commitment to sustainable development, where
 
   const tabs = ["Description", "Services", "Photo", "Reviews"];
 
-  const renderTabContent = () => {
-    switch (activeTab) {
-      case "Description":
-        return (
-          <div className="space-y-8">
-            <div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-4">
-                More About Business
-              </h3>
-              <p className="text-gray-700 leading-relaxed whitespace-pre-line">
-                {businessData.description}
-              </p>
-            </div>
-            <div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-6">
-                Services
-              </h3>
-              <div className="flex flex-wrap gap-3">
-                {businessData.services.map((service, index) => (
-                  <span
-                    key={index}
-                    className="px-4 py-2 bg-gray-100 text-gray-700 rounded-full text-sm hover:bg-gray-200 transition-colors cursor-pointer"
-                  >
-                    {service}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-6">
-                Social Media
-              </h3>
-              <div className="flex ">
-                {/* Facebook */}
-                <a
-                  href={businessData.socialMedia.facebook}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex flex-col items-center p-4  "
-                >
-                  <div className="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center mb-2">
-                    <Facebook className="text-white" size={20} />
-                  </div>
-                  <span className="text-sm text-gray-700 font-bold">
-                    Facebook
-                  </span>
-                </a>
-
-                {/* Twitter */}
-                <a
-                  href={businessData.socialMedia.twitter}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex flex-col items-center p-4 "
-                >
-                  <div className="w-12 h-12 bg-blue-400 rounded-lg flex items-center justify-center mb-2">
-                    <Twitter className="text-white" size={20} />
-                  </div>
-                  <span className="text-sm text-gray-700 font-bold">
-                    Twitter
-                  </span>
-                </a>
-
-                {/* LinkedIn */}
-                <a
-                  href={businessData.socialMedia.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex flex-col items-center p-4"
-                >
-                  <div className="w-12 h-12 bg-blue-700 rounded-lg flex items-center justify-center mb-2">
-                    <Linkedin className="text-white" size={20} />
-                  </div>
-                  <span className="text-sm text-gray-700 font-bold">
-                    LinkedIn
-                  </span>
-                </a>
-              </div>
-            </div>
-            <div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-6">
-                Payment Options
-              </h3>
-              <div className="flex flex-wrap gap-6">
-                {paymentOptions.map((option, index) => {
-                  const Icon = option.icon;
-                  return (
-                    <div
-                      key={index}
-                      className="flex flex-col items-center cursor-pointer hover:opacity-80 transition-opacity"
-                    >
-                      <Icon
-                        className="w-8 h-8 mb-1"
-                        color={option.color}
-                        fill={option.color}
-                      />
-                      <span className="text-sm font-bold text-gray-700">
-                        {option.name}
-                      </span>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-            <div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-6">
-                Quick Information
-              </h3>
-              <div className="space-y-6">
-                <div>
-                  <h4 className="font-semibold text-gray-900 mb-2">
-                    Business summary
-                  </h4>
-                  <p className="text-gray-700">
-                    {businessData.quickInfo.summary}
-                  </p>
-                </div>
-
-                <div className="flex flex-col">
-                  <div>
-                    <h4 className="font-semibold text-gray-900 mb-2">
-                      Year of Establishment
-                    </h4>
-                    <p className="text-gray-700">
-                      {businessData.quickInfo.yearEstablished}
-                    </p>
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-gray-900 mb-2 mt-5">
-                      Total Employee
-                    </h4>
-                    <p className="text-gray-700">
-                      {businessData.quickInfo.totalEmployees}
-                    </p>
-                  </div>
-                </div>
-
-                <div>
-                  <h4 className="font-semibold text-gray-900 mb-2">Products</h4>
-                  <p className="text-gray-700">
-                    {businessData.quickInfo.products}
-                  </p>
-                </div>
-
-                <div>
-                  <h4 className="font-semibold text-gray-900 mb-2">Brands</h4>
-                  <p className="text-gray-700">
-                    {businessData.quickInfo.brands}
-                  </p>
-                </div>
-
-                <div>
-                  <h4 className="font-semibold text-gray-900 mb-2">Revenue</h4>
-                  <p className="text-gray-700">
-                    {businessData.quickInfo.revenue}
-                  </p>
-                </div>
-
-                <div>
-                  <h4 className="font-semibold text-gray-900 mb-2">
-                    Associations
-                  </h4>
-                  <p className="text-gray-700">
-                    {businessData.quickInfo.associations}
-                  </p>
-                </div>
-
-                <div>
-                  <h4 className="font-semibold text-gray-900 mb-2">Features</h4>
-                  <p className="text-gray-700">
-                    {businessData.quickInfo.features}
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        );
-      case "Services":
-        return (
-          <div>
-            <h3 className="text-xl font-semibold text-gray-900 mb-6">
-              Our Services
-            </h3>
-            <div className="grid gap-4">
-              {businessData.services.map((service, index) => (
-                <div
-                  key={index}
-                  className="p-4 border border-gray-200 rounded-lg hover:border-blue-300 transition-colors cursor-pointer"
-                >
-                  <h4 className="font-semibold text-gray-900">{service}</h4>
-                </div>
-              ))}
-            </div>
-          </div>
-        );
-      case "Photo":
-        return (
-          <div>
-            <h3 className="text-xl font-semibold text-gray-900 mb-6">Photos</h3>
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-              {[1, 2, 3, 4, 5, 6].map((i) => (
-                <div
-                  key={i}
-                  className="aspect-square bg-gray-200 rounded-lg flex items-center justify-center hover:bg-gray-300 transition-colors cursor-pointer"
-                >
-                  <span className="text-gray-500">Photo {i}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        );
-      case "Reviews":
-        return (
-          <div>
-            <h3 className="text-xl font-semibold text-gray-900 mb-6">
-              Reviews ({businessData.reviewCount})
-            </h3>
-            <div className="space-y-4">
-              {[1, 2, 3].map((i) => (
-                <div
-                  key={i}
-                  className="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow"
-                >
-                  <div className="flex items-center gap-2 mb-2">
-                    <div className="flex text-yellow-400">
-                      {[1, 2, 3, 4, 5].map((star) => (
-                        <Star key={star} className="w-4 h-4 fill-current" />
-                      ))}
-                    </div>
-                    <span className="text-sm text-gray-600">User {i}</span>
-                  </div>
-                  <p className="text-gray-700">
-                    Great service and professional team. Highly recommended for
-                    real estate needs.
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        );
-      default:
-        return null;
-    }
-  };
-
   return (
     <div className="min-h-screen bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 py-8">
         {/* Breadcrumb */}
-        <div className="mb-6">
+        <div className="mb-0.5">
           <div className="text-sm text-gray-600">
             <span className="hover:text-blue-600 cursor-pointer">Home</span>
             <span className="mx-2">/</span>
@@ -377,13 +133,13 @@ At the heart of its operations is a commitment to sustainable development, where
                   </h1>
 
                   <div className="flex items-start text-gray-600 mb-4">
-                    <MapPin className="w-4 h-4 mr-2 mt-0.5 flex-shrink-0" />
+                    <MapPin className="w-4 h-4 mr-2 mt-0.5 flex-shrink-0 text-[#007bff]" />
                     <span className="text-sm">{businessData.address}</span>
                   </div>
 
                   <div className="flex items-center gap-4 mb-6">
                     <div className="flex items-center gap-2">
-                      <div className="bg-green-500 text-white px-2 py-1 rounded text-sm flex items-center font-bold">
+                      <div className="bg-[#058a07] text-white px-3 py-1.5 rounded text-sm flex items-center font-bold">
                         <span>{businessData.rating}</span>
                         <Star className="w-3 h-3 ml-1 fill-current" />
                       </div>
@@ -391,7 +147,7 @@ At the heart of its operations is a commitment to sustainable development, where
                         {businessData.reviewCount} Reviews
                       </span>
                       {businessData.isPremium && (
-                        <span className="bg-orange-100 text-orange-800 px-2 py-1 rounded text-xs font-medium">
+                        <span className=" text-[#ffa500] px-2 py-1 rounded text-[15px] font-bold">
                           ⭐ Premium
                         </span>
                       )}
@@ -422,14 +178,14 @@ At the heart of its operations is a commitment to sustainable development, where
             </div>
 
             {/* Tabs */}
-            <div className="bg-white  border border-gray-300 rounded-md mt-6 ">
+            <div className=" ">
               <div className="border-b border-gray-200">
                 <nav className="flex space-x-8 px-6">
                   {tabs.map((tab) => (
                     <button
                       key={tab}
                       onClick={() => setActiveTab(tab)}
-                      className={`py-4 px-1 border-b-2 font-bold text-black text-sm transition-colors ${
+                      className={`px-1 border-b-2 font-bold text-black text-sm transition-colors ${
                         activeTab === tab
                           ? "border-blue-500 text-blue-600"
                           : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
@@ -442,12 +198,204 @@ At the heart of its operations is a commitment to sustainable development, where
               </div>
 
               {/* Tab Content */}
-              <div className="p-6">{renderTabContent()}</div>
+              <div className="">
+                <div className="space-y-8">
+                  {/* More About Business */}
+                  <div className="bg-white  border border-gray-300 rounded-md mt-6  p-6 mb-6">
+                    <h3 className="text-xl font-semibold text-gray-900 mb-4">
+                      More About Business
+                    </h3>
+                    <p className="text-gray-700 leading-relaxed whitespace-pre-line">
+                      {businessData.description}
+                    </p>
+                  </div>
+
+                  {/* Services */}
+                  <div className="bg-white  border border-gray-300 rounded-md mt-6  p-6 mb-6">
+                    <div>
+                      <h3 className="text-xl font-semibold text-gray-900 mb-6">
+                        Services
+                      </h3>
+                      <div className="flex flex-wrap gap-3">
+                        {businessData.services.map((service, index) => (
+                          <span
+                            key={index}
+                            className="px-4 py-2 bg-gray-100 text-gray-700 rounded-full text-sm hover:bg-gray-200 transition-colors cursor-pointer"
+                          >
+                            {service}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Social Media */}
+                    <hr class="border-0 h-[1px] bg-gray-100 my-1 mt-4" />
+                    <div className="mt-4 ">
+                      <h3 className="text-xl font-semibold text-gray-900 mb-3">
+                        Social Media
+                      </h3>
+                      <div className="flex">
+                        {/* Facebook */}
+                        <a
+                          href={businessData.socialMedia.facebook}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex flex-col items-center p-4"
+                        >
+                          <div className="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center mb-2">
+                            <Facebook className="text-white" size={20} />
+                          </div>
+                          <span className="text-sm text-gray-700 font-bold">
+                            Facebook
+                          </span>
+                        </a>
+
+                        {/* Twitter */}
+                        <a
+                          href={businessData.socialMedia.twitter}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex flex-col items-center p-4"
+                        >
+                          <div className="w-12 h-12 bg-blue-400 rounded-lg flex items-center justify-center mb-2">
+                            <Twitter className="text-white" size={20} />
+                          </div>
+                          <span className="text-sm text-gray-700 font-bold">
+                            Twitter
+                          </span>
+                        </a>
+
+                        {/* LinkedIn */}
+                        <a
+                          href={businessData.socialMedia.linkedin}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex flex-col items-center p-4"
+                        >
+                          <div className="w-12 h-12 bg-blue-700 rounded-lg flex items-center justify-center mb-2">
+                            <Linkedin className="text-white" size={20} />
+                          </div>
+                          <span className="text-sm text-gray-700 font-bold">
+                            LinkedIn
+                          </span>
+                        </a>
+                      </div>
+                    </div>
+
+                    {/* Payment Options */}
+                    <hr class="border-0 h-[1px] bg-gray-100 my-1" />
+                    <div>
+                      <h3 className="text-xl font-semibold text-gray-900 mb-6">
+                        Payment Options
+                      </h3>
+                      <div className="flex flex-wrap gap-6">
+                        {paymentOptions.map((option, index) => {
+                          const Icon = option.icon;
+                          return (
+                            <div
+                              key={index}
+                              className="flex flex-col items-center cursor-pointer hover:opacity-80 transition-opacity"
+                            >
+                              <Icon
+                                className="w-8 h-8 mb-1"
+                                color={option.color}
+                                fill={option.color}
+                              />
+                              <span className="text-sm font-bold text-gray-700">
+                                {option.name}
+                              </span>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </div>
+                  {/* Quick Information */}
+                  <hr class="border-0 h-[1px] bg-gray-100 my-1" />
+                  <div className=" bg-white  border border-gray-300 rounded-md mt-1  p-6 mb-6">
+                    <h3 className="text-xl font-semibold text-gray-900 mb-6">
+                      Quick Information
+                    </h3>
+                    <div className="space-y-6">
+                      <div>
+                        <h4 className="font-semibold text-gray-900 mb-2">
+                          Business summary
+                        </h4>
+                        <p className="text-gray-700">
+                          {businessData.quickInfo.summary}
+                        </p>
+                      </div>
+                      <div className="flex flex-col">
+                        <div>
+                          <h4 className="font-semibold text-gray-900 mb-2">
+                            Year of Establishment
+                          </h4>
+                          <p className="text-gray-700">
+                            {businessData.quickInfo.yearEstablished}
+                          </p>
+                        </div>
+                        <div>
+                          <h4 className="font-semibold text-gray-900 mb-2 mt-5">
+                            Total Employee
+                          </h4>
+                          <p className="text-gray-700">
+                            {businessData.quickInfo.totalEmployees}
+                          </p>
+                        </div>
+                      </div>
+                      <div>
+                        <h4 className="font-semibold text-gray-900 mb-2">
+                          Products
+                        </h4>
+                        <p className="text-gray-700">
+                          {businessData.quickInfo.products}
+                        </p>
+                      </div>
+                      <div>
+                        <h4 className="font-semibold text-gray-900 mb-2">
+                          Brands
+                        </h4>
+                        <p className="text-gray-700">
+                          {businessData.quickInfo.brands}
+                        </p>
+                      </div>
+                      <div>
+                        <h4 className="font-semibold text-gray-900 mb-2">
+                          Revenue
+                        </h4>
+                        <p className="text-gray-700">
+                          {businessData.quickInfo.revenue}
+                        </p>
+                      </div>
+                      <div>
+                        <h4 className="font-semibold text-gray-900 mb-2">
+                          Associations
+                        </h4>
+                        <p className="text-gray-700">
+                          {businessData.quickInfo.associations}
+                        </p>
+                      </div>
+                      <div>
+                        <h4 className="font-semibold text-gray-900 mb-2">
+                          Features
+                        </h4>
+                        <p className="text-gray-700">
+                          {businessData.quickInfo.features}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div className="bg-white  border border-gray-300 rounded-md mt-6  p-6 mb-6">
+                  <PhotoSlider />
+                </div>
+                <ProductReview />
+              </div>
             </div>
           </div>
 
           {/* Right Sidebar */}
-          <div className="lg:col-span-4 mt-6 lg:mt-0 space-y-6">
+          <div className="lg:col-span-4 mt-6 lg:mt-5 space-y-6">
             <div className="block">
               <a href="#" className="block rounded-[5px]">
                 <img

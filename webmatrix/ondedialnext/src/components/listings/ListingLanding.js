@@ -11,7 +11,8 @@ const ListingLanding = ({ slug }) => {
       `https://backend.onedialusa.com/api/listings/${slug}`
     );
     const result = res.data?.listing;
-    // console.log(result);
+    console.log(result);
+
     setData(result);
   };
   useEffect(() => {

@@ -4,7 +4,6 @@ import Header from "./Header";
 const Home = function () {
   return (
     <>
-      {/* <Header /> */}
       <Body />
     </>
   );

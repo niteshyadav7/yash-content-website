@@ -1,4 +1,3 @@
-
 import { CreditCard, Wallet, Banknote, Bitcoin } from "lucide-react";
 import Link from "next/link";
 import React, { useState } from "react";
@@ -189,9 +188,10 @@ const BusinessListing = ({ data, baseURL, slug }) => {
                     <h3 className="text-xl font-semibold mb-4">
                       More About Business
                     </h3>
-                    <p className="text-gray-700 whitespace-pre-line">
-                      {listing.description}
-                    </p>
+                    <div
+                      className="text-gray-700"
+                      dangerouslySetInnerHTML={{ __html: listing.description }}
+                    />
                   </div>
                 )}
 
@@ -210,7 +210,7 @@ const BusinessListing = ({ data, baseURL, slug }) => {
                     </div>
 
                     {/* Social Media */}
-                    <hr className="my-4" />
+                    <hr className="my-4 border-t border-gray-200" />
                     <h3 className="text-xl font-semibold mb-3">Social Media</h3>
                     <div className="flex">
                       {listing.facebook && (
@@ -252,60 +252,44 @@ const BusinessListing = ({ data, baseURL, slug }) => {
                     </div>
 
                     {/* Payment Options */}
-                    <hr className="my-4" />
-                    <h3 className="text-xl font-semibold mb-6">
-                      Payment Options
-                    </h3>
-                    <div className="flex flex-wrap gap-6">
-                      {payments.map((method, idx) => {
-                        const IconData = paymentIconMap[method] || {};
-                        const Icon = IconData.icon;
-                        return (
-                          <div key={idx} className="flex flex-col items-center">
-                            {Icon && (
-                              <Icon
-                                className="w-8 h-8 mb-1"
-                                color={IconData.color}
-                              />
-                            )}
-                            <span className="text-sm font-bold">{method}</span>
-                          </div>
-                        );
-                      })}
-                    </div>
+                    {listing.payment_options !== "null" && (
+                      <>
+                        {" "}
+                        <hr className="my-4 border-t border-gray-200" />
+                        <h3 className="text-xl font-semibold mb-6">
+                          Payment Options
+                        </h3>
+                        <div className="flex flex-wrap gap-6">
+                          {payments.map((method, idx) => {
+                            const IconData = paymentIconMap[method] || {};
+                            const Icon = IconData.icon;
+                            return (
+                              <div
+                                key={idx}
+                                className="flex flex-col items-center"
+                              >
+                                {Icon && (
+                                  <Icon
+                                    className="w-8 h-8 mb-1"
+                                    color={IconData.color}
+                                  />
+                                )}
+                                <span className="text-sm font-bold">
+                                  {method}
+                                </span>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </>
+                    )}
                   </div>
                 )}
 
                 {/* Quick Information */}
-                {/* <div className="bg-white border border-gray-300 rounded-md mt-6 p-6 mb-6">
-                  <h3 className="text-xl font-semibold mb-6">
-                    Quick Information
-                  </h3>
-                  <p>
-                    <strong>Year Founded:</strong>{" "}
-                    {listing.year_founded || "N/A"}
-                  </p>
-                  <p>
-                    <strong>Employees:</strong>{" "}
-                    {listing.employee_count || "N/A"}
-                  </p>
-                  <p>
-                    <strong>Products:</strong> {listing.products || "N/A"}
-                  </p>
-                  <p>
-                    <strong>Brands:</strong> {listing.brands || "N/A"}
-                  </p>
-                  <p>
-                    <strong>Revenue:</strong> {listing.revenue || "N/A"}
-                  </p>
-                  <p>
-                    <strong>Associations:</strong>{" "}
-                    {listing.associations || "N/A"}
-                  </p>
-                </div> */}
                 {listing.features && (
                   <>
-                    <hr className="border-0 h-[1px] bg-gray-100 my-1" />
+                    <hr className="my-4 border-t border-gray-200" />
                     <div className=" bg-white  border border-gray-300 rounded-md mt-1  p-6 mb-6">
                       <h3 className="text-xl font-semibold text-gray-900 mb-6">
                         Quick Information

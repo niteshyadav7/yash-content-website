@@ -108,18 +108,6 @@ const NewHeader = () => {
     router.push(path);
   };
 
-  // const filteredCities =
-  //   stateData?.states
-  //     ?.flatMap((s) => s.cities)
-  //     ?.filter((c) =>
-  //       c.name.toLowerCase().includes(debouncedLocation.toLowerCase())
-  //     ) || [];
-
-  // const filteredCats =
-  //   categoryData?.categories?.filter((c) =>
-  //     c.name.toLowerCase().includes(debouncedCategory.toLowerCase())
-  //   ) || [];
-
   const handleNav = () => {
     setShowNav(true);
     setOverlay(true);

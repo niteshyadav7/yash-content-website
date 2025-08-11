@@ -47,6 +47,7 @@ const FeaturedCarousel = ({ cityId }) => {
   useEffect(() => {
     fetchData();
   }, []);
+  console.log(filteredListings);
 
   if (loading) {
     return (
@@ -88,7 +89,7 @@ const FeaturedCarousel = ({ cityId }) => {
         loop={true}
       >
         {filteredListings.map((listing, idx) => (
-          <SwiperSlide key={listing.slug || idx}>
+          <SwiperSlide key={idx}>
             <Link href={"/listings/" + listing.slug}>
               <div
                 className="relative w-full h-80 rounded-xl overflow-hidden cursor-pointer group shadow-lg bg-cover bg-center transition-transform duration-500 ease-in-out transform hover:scale-[1.02]"

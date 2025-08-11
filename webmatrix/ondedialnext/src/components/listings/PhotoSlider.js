@@ -1,77 +1,117 @@
-import React, { useState, useEffect } from "react";
+"use client";
 
-const PhotoSlider = () => {
-  const photos = [1, 2, 3, 4, 5, 6, 7, 8, 9];
-  const imageWidth = 200; // px
-  const gap = 10; // px
-  const totalWidth = imageWidth + gap;
+import React, { useRef, useEffect, useState } from "react";
+import Style from "@/styles/productlandingphoto.module.scss";
 
-  const [currentIndex, setCurrentIndex] = useState(0);
+const ProductLandingPhoto = ({ singleListingData, baseUrl }) => {
+  const scrollRef = useRef(null);
+  const [pixabayImages, setPixabayImages] = useState([]);
+  const [loading, setLoading] = useState(false);
 
-  // Auto-slide every 5s
+  const rawServices = singleListingData?.services || "";
+
+  const servicesArray =
+    typeof rawServices === "string"
+      ? rawServices
+          .split(",")
+          .map((s) => s.replace(/[^a-zA-Z0-9 ]/g, "").trim())
+          .filter(Boolean)
+      : [];
+
+  const limitedServices = servicesArray.slice(0, 3);
+  const fallbackTitle =
+    singleListingData?.title?.replace(/[^a-zA-Z0-9 ]/g, "").trim() ||
+    "business service";
+
+  const searchQuery =
+    limitedServices.length > 0 ? limitedServices.join(" ") : fallbackTitle;
+
+  const featureImage =
+    singleListingData?.listing?.feature_image &&
+    `${baseUrl}${singleListingData?.listing.feature_image}`;
+
   useEffect(() => {
-    const interval = setInterval(() => {
-      nextSlide();
-    }, 5000);
-    return () => clearInterval(interval);
-  }, []);
+    const fetchImages = async (query) => {
+      try {
+        setLoading(true);
+        const response = await fetch(
+          `https://pixabay.com/api/?key=51226788-6b5c8e80e840839d1d415467c&q=${encodeURIComponent(
+            query
+          )}&image_type=photo&per_page=7`
+        );
+        const data = await response.json();
+        console.log("Pixabay Query:", query);
+        return data?.hits?.map((img) => img.webformatURL) || [];
+      } catch (error) {
+        console.error("Pixabay fetch error:", error);
+        return [];
+      } finally {
+        setLoading(false);
+      }
+    };
 
-  const nextSlide = () => {
-    setCurrentIndex((prev) => (prev + 1) % photos.length);
+    const getImages = async () => {
+      const primaryImages = await fetchImages(searchQuery);
+
+      if (primaryImages.length === 0) {
+        const fallbackImages = await fetchImages("business service");
+        setPixabayImages(fallbackImages);
+      } else {
+        setPixabayImages(primaryImages);
+      }
+    };
+
+    getImages();
+  }, [searchQuery]);
+
+  const allImages = [...(featureImage ? [featureImage] : []), ...pixabayImages];
+
+  const scrollGallery = (direction) => {
+    if (scrollRef.current) {
+      scrollRef.current.scrollBy({
+        left: direction === "left" ? -220 : 220,
+        behavior: "smooth",
+      });
+    }
   };
 
-  const prevSlide = () => {
-    setCurrentIndex((prev) =>
-      prev === 0 ? photos.length - 1 : prev - 1
-    );
-  };
+  if (!loading && allImages.length === 0) return null;
 
   return (
-    <div>
-      <h3 className="text-xl font-semibold text-gray-900 mb-6">Gallery</h3>
+    <div className={Style.photoSection} id="Photo">
+      <h2>Gallery</h2>
 
-      <div className="relative w-full overflow-hidden rounded-lg flex justify-center">
-        {/* Slider Track */}
-        <div
-          className="flex transition-transform duration-700"
-          style={{
-            transform: `translateX(-${currentIndex * totalWidth}px)`,
-            gap: `${gap}px`,
-          }}
-        >
-          {photos.map((i, index) => (
-            <div
-              key={index}
-              className="flex items-center justify-center bg-gray-200 text-gray-500"
-              style={{
-                width: `${imageWidth}px`,
-                height: `${imageWidth}px`,
-                flexShrink: 0,
-              }}
-            >
-              Photo {i}
-            </div>
-          ))}
-        </div>
+      <button
+        className={Style.scrollLeft}
+        onClick={() => scrollGallery("left")}
+        aria-label="Scroll Left"
+      >
+        &#10094;
+      </button>
 
-        {/* Prev Button */}
-        <button
-          onClick={prevSlide}
-          className="absolute left-2 top-1/2 -translate-y-1/2 bg-gray-800 text-white px-3 py-2 rounded-full hover:bg-gray-600"
-        >
-          &#8592;
-        </button>
+      <ul className={Style.scrollGallery} ref={scrollRef}>
+        {allImages.map((url, index) => (
+          <li key={index}>
+            <img
+              src={url}
+              alt={`Gallery image ${index + 1}`}
+              height={200}
+              width={200}
+              loading="lazy"
+            />
+          </li>
+        ))}
+      </ul>
 
-        {/* Next Button */}
-        <button
-          onClick={nextSlide}
-          className="absolute right-2 top-1/2 -translate-y-1/2 bg-gray-800 text-white px-3 py-2 rounded-full hover:bg-gray-600"
-        >
-          &#8594;
-        </button>
-      </div>
+      <button
+        className={Style.scrollRight}
+        onClick={() => scrollGallery("right")}
+        aria-label="Scroll Right"
+      >
+        &#10095;
+      </button>
     </div>
   );
 };
 
-export default PhotoSlider;
+export default ProductLandingPhoto;

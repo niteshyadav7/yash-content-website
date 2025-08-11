@@ -11,7 +11,7 @@ const ListingLanding = ({ slug }) => {
       `https://backend.onedialusa.com/api/listings/${slug}`
     );
     const result = res.data?.listing;
-    console.log(result);
+    // console.log(result);
 
     setData(result);
   };
@@ -22,7 +22,11 @@ const ListingLanding = ({ slug }) => {
 
   return (
     <div className="mt-14">
-      <BusinessListing data={data} />
+      <BusinessListing
+        data={data}
+        baseURL={`https://backend.onedialusa.com/assets/img/listing/`}
+        slug={slug}
+      />
     </div>
   );
 };

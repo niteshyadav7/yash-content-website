@@ -8,9 +8,7 @@ import { useRouter } from "next/router";
 
 export default function App({ Component, pageProps }) {
   const route = useRouter();
-  console.log(route.pathname);
   const cityId = 6267;
-  console.log(cityId);
   return (
     <>
       {route.pathname === "/" ? <Header /> : <NewHeader />}

@@ -1,11 +1,9 @@
-import React, { useEffect, useState, useMemo } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
-// import Image from "next/image";
-import Style from "@/styles/footer.module.scss"
+import Style from "@/styles/footer.module.scss";
 
-// Cache variables (no types)
+// Cache variable
 let cachedFooterData = null;
-let cachedStatesData = null;
 
 // Fetcher with timeout
 const fetcher = async (url) =>
@@ -18,10 +16,9 @@ const fetcher = async (url) =>
 
 const FooterSection = () => {
   const [footerData, setFooterData] = useState(cachedFooterData || {});
-  const [statesData, setStatesData] = useState(cachedStatesData || []);
 
   useEffect(() => {
-    const fetchAll = async () => {
+    const fetchFooter = async () => {
       try {
         if (!cachedFooterData) {
           const footer = await fetcher(
@@ -30,20 +27,12 @@ const FooterSection = () => {
           cachedFooterData = footer;
           setFooterData(footer);
         }
-
-        if (!cachedStatesData) {
-          const states = await fetcher(
-            "https://backend.onedialusa.com/api/states"
-          );
-          cachedStatesData = states?.states || [];
-          setStatesData(cachedStatesData);
-        }
       } catch (err) {
-        console.error("Footer/States fetch error:", err);
+        console.error("Footer fetch error:", err);
       }
     };
 
-    fetchAll();
+    fetchFooter();
   }, []);
 
   const {
@@ -53,32 +42,9 @@ const FooterSection = () => {
     app_icons: appIcons = [],
   } = footerData;
 
-  // Flatten cities list from states
-  const cities = useMemo(() => {
-    if (!statesData?.length) return [];
-    return statesData.flatMap((state) => state?.cities || []).slice(-50);
-  }, [statesData]);
-
   return (
     <footer className={Style.footer}>
       <div className={Style.wrapper}>
-        {/* <section className={Style.city} aria-label="Popular Cities">
-          <h2>Popular Cities</h2>
-          <ul className={Style.cityList}>
-            {cities.length
-              ? cities.map((city) => (
-                  <li key={city.id}>
-                    <Link href={`/listings/city/${city.slug}`}>
-                      {city.name}
-                    </Link>
-                  </li>
-                ))
-              : Array.from({ length: 20 }).map((_, i) => (
-                  <li key={i} className={Style.skeletonItem}></li>
-                ))}
-          </ul>
-        </section> */}
-
         <nav className={Style.Link} aria-label="Footer Navigation">
           {footer_sections.map((section) => (
             <div className={Style.linkItem} key={section.id}>

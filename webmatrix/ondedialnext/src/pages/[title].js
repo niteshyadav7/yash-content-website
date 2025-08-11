@@ -1,4 +1,5 @@
 import StaticPages from "@/components/staticPages/StaticPages";
+import { NextSeo } from "next-seo";
 import React from "react";
 
 // Function to convert title into slug format
@@ -40,6 +41,8 @@ export async function getServerSideProps({ params }) {
 export default function PageByTitle({ pageData }) {
   return (
     <>
+      {console.log(pageData)}
+      <NextSeo title={pageData} description="A short description goes here." />
       <StaticPages title={pageData.title} content={pageData.content} />
     </>
   );

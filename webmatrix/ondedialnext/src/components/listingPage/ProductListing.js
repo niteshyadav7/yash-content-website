@@ -2,6 +2,9 @@ import React, { useState } from "react";
 import ProductListData from "./ProductListData";
 import ProductBanner from "./ProductBanner";
 import ProductRight from "./ProductRight";
+import Link from "next/link";
+import Style from "@/styles/blog.module.scss";
+import SortDropdown from "./SortDropdown";
 
 const ProductListing = ({ cityId, listings }) => {
   const [currentPage, setCurrentPage] = useState(1);
@@ -49,10 +52,46 @@ const ProductListing = ({ cityId, listings }) => {
     }
     return pages;
   };
+  console.log(listings);
 
   return (
     <>
-      <div className="mt-40"></div>
+      <div className="mt-20"></div>
+      <div className={Style.blogGround}>
+        <div className={Style.wrapper}>
+          <div className={Style.breadcrumb}>
+            <Link href="/">Home</Link> <span> › </span> <span>Blog</span>
+          </div>
+        </div>
+      </div>
+      <h1 class="text-3xl font-bold text-gray-800 py-[25]">
+        {listings.length} Total Items
+      </h1>
+      <div className="flex justify-start overflow-x-auto whitespace-nowrap">
+        <div className="flex gap-4 items-center">
+          <span className="text-sm text-black border border-gray-400 w-[50px] justify-center h-[35px] font-medium rounded bg-white relative cursor-pointer flex items-center gap-1.5">
+            All
+          </span>
+          <span className="text-sm text-black border border-gray-400 w-[130px] justify-center h-[35px] font-medium rounded bg-white relative cursor-pointer flex items-center gap-1.5">
+            Category
+          </span>
+          <span className="text-sm text-black border border-gray-400 w-[130px] justify-center h-[35px] font-medium rounded bg-white relative cursor-pointer flex items-center gap-1.5">
+            Sub Category
+          </span>
+          {/* Desktop only */}
+          <span className="hidden lg:flex text-sm text-black border border-gray-400 w-[130px] justify-center h-[35px] font-medium rounded bg-white relative cursor-pointer items-center gap-1.5">
+            <i className="fa-solid fa-gem text-yellow-500"></i> Premium
+          </span>
+          <span className="hidden lg:flex text-sm text-black border border-gray-400 w-[130px] justify-center h-[35px] font-medium rounded bg-white relative cursor-pointer items-center gap-1.5">
+            <i className="fa-solid fa-check-circle text-blue-500"></i> Verified
+          </span>
+        </div>
+
+        <div className="absolute left-[60vw] z-30 flex-shrink-0">
+          <SortDropdown />
+        </div>
+      </div>
+
       <div className="flex flex-col lg:flex-row gap-6">
         <div className="flex-1">
           <ProductBanner />

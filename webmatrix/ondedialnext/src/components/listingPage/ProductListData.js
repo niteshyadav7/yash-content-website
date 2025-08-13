@@ -1,7 +1,7 @@
 import Link from "next/link";
 import React, { useMemo } from "react";
 import Style from "@/styles/productlistingdata.module.scss";
-import ProductLeft from "./ProductLeft";
+import ProductLeft from "./ProductRight";
 
 const ProductListData = ({ key, itemList, index }, ref) => {
   const baseUrl = "https://backend.onedialusa.com/assets/img/listing/";
@@ -31,7 +31,6 @@ const ProductListData = ({ key, itemList, index }, ref) => {
 
   return (
     <>
-      {/* <div className="w-full max-w-[920px] mx-auto px-2"> */}
       <div
         className={`${Style.ProductData} ${
           index < 2 ? Style.changeBackground : ""

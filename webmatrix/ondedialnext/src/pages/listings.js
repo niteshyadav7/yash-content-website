@@ -4,7 +4,7 @@ import ProductListingMain from "@/components/listingPage/ProductListingMain";
 
 const ListingPages = ({ cityId, listings }) => {
   return (
-    <main className="overflow-auto px-2 sm:px-4 lg:px-10 xl:px-40 mx-auto max-w-full">
+    <main className="overflow-auto px-2 sm:px-4 lg:px-10 xl:px-36 mx-auto max-w-full">
       <ProductListingMain cityId={cityId} listings={listings} />
     </main>
   );

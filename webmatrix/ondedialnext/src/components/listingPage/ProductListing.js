@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import ProductListData from "./ProductListData";
 import ProductBanner from "./ProductBanner";
+import ProductRight from "./ProductRight";
 
 const ProductListing = ({ cityId, listings }) => {
   const [currentPage, setCurrentPage] = useState(1);
@@ -52,69 +53,75 @@ const ProductListing = ({ cityId, listings }) => {
   return (
     <>
       <div className="mt-40"></div>
-      <ProductBanner />
+      <div className="flex flex-col lg:flex-row gap-6">
+        <div className="flex-1">
+          <ProductBanner />
 
-      <div>
-        {currentItems.map((item, index) => (
-          <ProductListData
-            key={item.id || index}
-            itemList={item}
-            index={index}
-          />
-        ))}
-      </div>
-
-      <div className="mb-5">
-        {/* Pagination */}
-        {totalPages > 1 && (
-          <div className="flex justify-center mt-8 space-x-2">
-            {/* Prev Button */}
-            <button
-              onClick={() => handlePageChange(currentPage - 1)}
-              disabled={currentPage === 1}
-              className={`px-5 py-2 rounded-md border ${
-                currentPage === 1
-                  ? "bg-gray-200 text-gray-500 cursor-not-allowed"
-                  : "bg-white hover:bg-[#007bff]"
-              }`}
-            >
-              Prev
-            </button>
-
-            {/* Page Numbers */}
-            {getPageNumbers().map((page, idx) => (
-              <button
-                key={idx}
-                onClick={() =>
-                  typeof page === "number" && handlePageChange(page)
-                }
-                disabled={page === "..."}
-                className={`px-5 py-2 rounded-md border ${
-                  page === currentPage
-                    ? "bg-blue-500 text-white"
-                    : page === "..."
-                    ? "cursor-default"
-                    : "bg-white hover:bg-[#007bff]"
-                }`}
-              >
-                {page}
-              </button>
+          <div>
+            {currentItems.map((item, index) => (
+              <ProductListData
+                key={item.id || index}
+                itemList={item}
+                index={index}
+              />
             ))}
-
-            {/* Next Button */}
-            <button
-              onClick={() => handlePageChange(currentPage + 1)}
-              disabled={currentPage === totalPages}
-              className={`px-5 py-2 rounded-md border ${
-                currentPage === totalPages
-                  ? "bg-gray-200 text-gray-500 cursor-not-allowed"
-                  : "bg-white hover:bg-[#007bff]"
-              }`}
-            >
-              Next
-            </button>
           </div>
-        )}
+          <div className="mb-5">
+            {/* Pagination */}
+            {totalPages > 1 && (
+              <div className="flex justify-center mt-8 space-x-2">
+                {/* Prev Button */}
+                <button
+                  onClick={() => handlePageChange(currentPage - 1)}
+                  disabled={currentPage === 1}
+                  className={`px-5 py-2 rounded-md border ${
+                    currentPage === 1
+                      ? "bg-gray-200 text-gray-500 cursor-not-allowed"
+                      : "bg-white hover:bg-[#007bff]"
+                  }`}
+                >
+                  Prev
+                </button>
+
+                {/* Page Numbers */}
+                {getPageNumbers().map((page, idx) => (
+                  <button
+                    key={idx}
+                    onClick={() =>
+                      typeof page === "number" && handlePageChange(page)
+                    }
+                    disabled={page === "..."}
+                    className={`px-5 py-2 rounded-md border ${
+                      page === currentPage
+                        ? "bg-blue-500 text-white"
+                        : page === "..."
+                        ? "cursor-default"
+                        : "bg-white hover:bg-[#007bff]"
+                    }`}
+                  >
+                    {page}
+                  </button>
+                ))}
+
+                {/* Next Button */}
+                <button
+                  onClick={() => handlePageChange(currentPage + 1)}
+                  disabled={currentPage === totalPages}
+                  className={`px-5 py-2 rounded-md border ${
+                    currentPage === totalPages
+                      ? "bg-gray-200 text-gray-500 cursor-not-allowed"
+                      : "bg-white hover:bg-[#007bff]"
+                  }`}
+                >
+                  Next
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+        <div className="mt-4">
+          <ProductRight />
+        </div>
       </div>
     </>
   );

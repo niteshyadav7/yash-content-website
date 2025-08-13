@@ -1,0 +1,59 @@
+.banner {
+  display: flex;
+  margin-top: 20px;
+  background: #fff;
+  box-shadow: 0 0 6px 3px rgba(0, 0, 0, 0.05);
+  gap: 10px;
+  align-items: center;
+  border: solid 1px #ddd;
+  border-radius: 10px;
+  padding: 50px;
+  margin-bottom: 25px;
+  transition: 0.4s;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  .leftcontent {
+    display: block;
+    text-align: center;
+    h2 {
+      font-size: 22px;
+      color: #111;
+      font-weight: 600;
+      margin: 0;
+      padding: 5px 0px;
+    }
+    p {
+      font-size: 15px;
+      color: #444;
+      font-weight: 400;
+    }
+    .bannerImage {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 15px;
+      gap: 10px;
+    }
+  }
+  .rightcontent {
+    display: block;
+    button {
+      background: #0678b1;
+      border: solid 2px #0678b1;
+      font-size: 15px;
+      color: #fff;
+      font-weight: 500;
+      padding: 8px 20px;
+      border-radius: 10px;
+    }
+  }
+}
+
+@media only screen and (max-width: 768px) and (min-width: 360px) {
+  .banner {
+    .rightcontent {
+      width: 100%;
+      text-align: center;
+    }
+  }
+}

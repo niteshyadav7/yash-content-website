@@ -1,0 +1,326 @@
+[
+  {
+    "id": 9999,
+    "status": 1,
+    "visibility": 1,
+    "title": "Default Auto Service Center",
+    "slug": "default-auto-service-center",
+    "amenities": "[\"5\",\"7\",\"11\",\"12\"]",
+    "services": "general auto repair, tire replacement, oil change",
+    "city_id": 0,
+    "state_id": 0,
+    "business_contact_number": "+1234567890",
+    "website": "https://defaultautocenter.com",
+    "email": "default@autocenter.com",
+    "phone": "+1234567890",
+    "facebook": null,
+    "twitter": null,
+    "linkedin": null,
+    "contact_person_name": "John Doe",
+    "telegram": null,
+    "payment_options": "[\"1\"]",
+    "year_founded": "2000",
+    "products": [],
+    "service_radius": null,
+    "brands": null,
+    "employee_count": 10,
+    "associations": null,
+    "meta_keyword": "auto service, tire replacement, oil change",
+    "meta_description": "Default Auto Service Center offers reliable auto services for all types of vehicles.",
+    "zip": 12345,
+    "description": "Providing quality service since 2000.",
+    "address": "123 Main St, Default City, 12345",
+    "category_name": "Automotive",
+    "city_name": "Default City",
+    "category_icon": "fas fa-car",
+    "vendor": {
+      "id": 1,
+      "name": "Default Vendor",
+      "email": "vendor@default.com"
+    },
+    "galleries": [
+      {
+        "id": 1,
+        "image_url": "default_image.jpg"
+      }
+    ],
+    "faqs": [],
+    "specifications": []
+  },
+  {
+    "id": 1388,
+    "status": 1,
+    "visibility": 1,
+    "title": "Ace Realty Partners",
+    "slug": "ace-realty-partners",
+    "amenities": "[\"5\",\"7\",\"8\",\"21\"]",
+    "services": "Property Rentals, Owner Financing Options, Home Value Analysis, Real Estate Consulting",
+    "city_id": 114990,
+    "state_id": 1407,
+    "business_contact_number": "+18174407032",
+    "website": "https://www.acerealtypartners.com/",
+    "email": "info@acerealtypartners.com",
+    "phone": "+18174407032",
+    "facebook": "https://www.facebook.com/AceRealtyPartnersDFW",
+    "twitter": null,
+    "linkedin": "https://www.linkedin.com/company/ace-realty-partners",
+    "contact_person_name": "Marie Rosales",
+    "telegram": null,
+    "description": "Providing quality service since 2000.",
+    "payment_options": "[\"1\",\"5\",\"11\"]",
+    "year_founded": "2019",
+    "products": [],
+    "service_radius": "50",
+    "brands": "Multiple Listing Service",
+    "employee_count": 11,
+    "associations": "National Association of Realtors",
+    "meta_keyword": "realestate,dallasrealestate,commercialrealestate,residentialrealestate,propertyrentals,ownerfinancing,homevalueanalysis",
+    "meta_description": "Ace Realty Partners is a premier real estate brokerage in Dallas, Texas, offering expert services in residential and commercial real estate.",
+    "zip": 75215,
+    "address": "1214 S Akard St, Dallas, Texas, USA, 75215",
+    "category_name": "Real estate",
+    "city_name": "Dallas",
+    "category_icon": "fas fa-shopping-cart iconpicker-component",
+    "vendor": {
+      "id": 39,
+      "name": "Marry",
+      "email": "chandan.webinfo+20@gmail.com"
+    },
+    "galleries": [
+      {
+        "id": 1388,
+        "image_url": "1743054096_485403054_1189448039854942_6332281314958807982_n.jpg"
+      },
+      {
+        "id": 1388,
+        "image_url": "1743054096_484489718_1189447996521613_159583283853656854_n.jpg"
+      },
+      {
+        "id": 1388,
+        "image_url": "1743054096_481130438_1171126231687123_8316998976169304737_n.jpg"
+      }
+    ],
+    "faqs": [],
+    "specifications": []
+  },
+  {
+    "id": 1387,
+    "status": 1,
+    "visibility": 1,
+    "title": "Central Park Auto Body & Collision Inc",
+    "slug": "central-park-auto-body-&-collision-inc",
+    "amenities": "[\"5\",\"7\",\"11\",\"12\",\"13\"]",
+    "services": "collision repair, paintless dent removal, frame straightening, refinishing, auto body repair",
+    "city_id": 122795,
+    "state_id": 1452,
+    "business_contact_number": "+19738359980",
+    "website": "https://centralparkauto.com/",
+    "email": "centralpkautobody@gmail.com",
+    "phone": "+19738359980",
+    "facebook": "https://www.facebook.com/manhattanbridgeortho",
+    "twitter": null,
+    "linkedin": null,
+    "contact_person_name": null,
+    "telegram": null,
+    "payment_options": "[\"1\"]",
+    "year_founded": "2010",
+    "products": [],
+    "service_radius": null,
+    "brands": null,
+    "employee_count": 50,
+    "associations": null,
+    "meta_keyword": "auto body repair, collision services, paintless dent removal, frame straightening, refinishing",
+    "meta_description": "Central Park Auto Body & Collision Inc. offers expert collision repair and auto body services, ensuring your vehicle is restored to perfection.",
+    "zip": 7442,
+    "description": "Providing quality service since 2000.",
+    "address": "6 Broad St Pompton Lakes, NJ 07442",
+    "category_name": "Automotive",
+    "city_name": "New York City",
+    "category_icon": "fas fa-car",
+    "vendor": {
+      "id": 31,
+      "name": "Peter",
+      "email": "chandan.webinfo+12@gmail.com"
+    },
+    "galleries": [
+      {
+        "id": 1387,
+        "image_url": "1740488466_5bZByevTrCiftWCa-generated_image.jpg"
+      },
+      {
+        "id": 1387,
+        "image_url": "1740488466_eEOXIA5EbxRfL8i5-generated_image.jpg"
+      },
+      {
+        "id": 1387,
+        "image_url": "1740488466_jgBSqy4Dqh3COG1p-generated_image.jpg"
+      },
+      {
+        "id": 1387,
+        "image_url": "1740488466_NPjAeuJTbw3xLkxo-generated_image.jpg"
+      }
+    ],
+    "faqs": [],
+    "specifications": []
+  },
+  {
+    "id": 1386,
+    "status": 1,
+    "visibility": 1,
+    "title": "Miss Molly's Lap-Luxury Pet",
+    "slug": "miss-molly's-lap-luxury-pet",
+    "amenities": "[\"5\",\"7\",\"10\"]",
+    "services": "Dog haircuts Englewood Cliffs,Cat bathing services NJ,Pet nail clipping Englewood Cliffs,Complete pet grooming packages,Private pet grooming suite NJ",
+    "city_id": 122795,
+    "state_id": 1452,
+    "business_contact_number": "+12016797319",
+    "website": "https://www.missmollysnj.com/",
+    "email": "luxurygroomingsalon@gmail.com",
+    "phone": "+12016797319",
+    "facebook": "https://www.facebook.com/missmollyslapofluxurygroomingsalon",
+    "twitter": null,
+    "linkedin": null,
+    "contact_person_name": null,
+    "telegram": null,
+    "payment_options": "[\"1\"]",
+    "year_founded": "2015",
+    "products": [],
+    "service_radius": null,
+    "brands": null,
+    "employee_count": 50,
+    "associations": null,
+    "meta_keyword": "Pet grooming Englewood Cliffs,Dog grooming services NJ,Cat grooming Englewood Cliffs,Cat grooming Englewood Cliff,Professional pet grooming NJ",
+    "meta_description": "Miss Molly's offers top-notch dog and cat grooming in Englewood Cliffs, NJ, with services from haircuts to nail clipping in a stress-free environment.",
+    "zip": 7632,
+    "description": "Providing quality service since 2000.",
+    "address": "41 Sylvan Ave Ste 3 Englewood Cliffs, NJ, United States, New Jersey 07632",
+    "category_name": "Pet Services",
+    "city_name": "New York City",
+    "category_icon": "fas fa-paw",
+    "vendor": {
+      "id": 35,
+      "name": "David",
+      "email": "chandan.webinfo+16@gmail.com"
+    },
+    "galleries": [
+      {
+        "id": 1386,
+        "image_url": "1740488304_475849037_2688360514680610_2846924402037123040_n.jpg"
+      },
+      {
+        "id": 1386,
+        "image_url": "1740488304_480269647_2697669497083045_4543032026037966143_n.jpg"
+      }
+    ],
+    "faqs": [],
+    "specifications": []
+  },
+  {
+    "id": 1385,
+    "status": 1,
+    "visibility": 1,
+    "title": "Cincinnati Financial Corp",
+    "slug": "cincinnati-financial-corp",
+    "amenities": "null",
+    "services": "Annuities,Commercial Insurance,Personal Insurance,Risk Management",
+    "city_id": 122795,
+    "state_id": 1452,
+    "business_contact_number": null,
+    "website": "https://www.cinfin.com/",
+    "email": "info@cinfin.com",
+    "phone": "+19735753530",
+    "facebook": "https://www.facebook.com/CincinnatiInsurance/",
+    "twitter": null,
+    "linkedin": null,
+    "contact_person_name": null,
+    "telegram": null,
+    "payment_options": "[\"1\"]",
+    "year_founded": "1950",
+    "products": [],
+    "service_radius": null,
+    "brands": null,
+    "employee_count": 9,
+    "associations": null,
+    "meta_keyword": "Property Insurance,Casualty Insurance,Life Insurance,Financial Services",
+    "meta_description": "Cincinnati Financial Corporation offers comprehensive insurance solutions, including property, casualty, and life insurance, with a focus on exceptional service",
+    "zip": 7004,
+    "description": "Providing quality service since 2000.",
+    "address": "155 Passaic Ave, Fairfield, NJ 07004",
+    "category_name": "Finance",
+    "city_name": "New York City",
+    "category_icon": "fab fa-algolia",
+    "vendor": {
+      "id": 34,
+      "name": "justin",
+      "email": "chandan.webinfo+15@gmail.com"
+    },
+    "galleries": [
+      {
+        "id": 1385,
+        "image_url": "1740488112_475767396_1022058096621056_847729427478491183_n.jpg"
+      },
+      {
+        "id": 1385,
+        "image_url": "1740488112_469447532_983208037172729_6917507412331663887_n.jpg"
+      },
+      {
+        "id": 1385,
+        "image_url": "1740488112_466997952_968232288670304_6662421397975868173_n.jpg"
+      }
+    ],
+    "faqs": [],
+    "specifications": []
+  },
+  {
+    "id": 1384,
+    "status": 1,
+    "visibility": 1,
+    "title": "Aquagrill",
+    "slug": "aquagrill",
+    "amenities": "[\"3\",\"5\",\"11\",\"12\",\"15\",\"22\",\"26\"]",
+    "services": "Take-out Services,Catering,Seasonal Specials,Outdoor Seating,Customer Support",
+    "city_id": 122795,
+    "state_id": 1452,
+    "business_contact_number": "+12122740505",
+    "website": "https://www.aquagrill.com/",
+    "email": "info@aquagrill.com",
+    "phone": "+12122740505",
+    "facebook": "https://www.facebook.com/aquagrillnewyork",
+    "twitter": "https://x.com/aquagrillnyc",
+    "linkedin": null,
+    "contact_person_name": null,
+    "telegram": null,
+    "payment_options": "[\"1\"]",
+    "year_founded": "2000",
+    "products": [],
+    "service_radius": null,
+    "brands": null,
+    "employee_count": 15,
+    "associations": null,
+    "meta_keyword": "Seafood Restaurant,Fresh Fish,Sustainable Seafood,Coastal Dining,Shellfish Dishes",
+    "meta_description": "Savor the freshest seafood at Aquagrill, where sustainability meets flavor in a cozy coastal dining experience.",
+    "zip": 10012,
+    "description": "Providing quality service since 2000.",
+    "address": "210 Spring St, New York, NY 10012",
+    "category_name": "Restaurants",
+    "city_name": "New York City",
+    "category_icon": "fas fa-utensils",
+    "vendor": {
+      "id": 33,
+      "name": "Harry",
+      "email": "chandan.webinfo+14@gmail.com"
+    },
+    "galleries": [
+      {
+        "id": 1384,
+        "image_url": "1740487681_327628434_1866692533664114_7661794486215325528_n.jpg"
+      },
+      {
+        "id": 1384,
+        "image_url": "1740487681_90342600_2996341440417622_2575254006905438208_n.jpg"
+      }
+    ],
+    "faqs": [],
+    "specifications": []
+  }
+]

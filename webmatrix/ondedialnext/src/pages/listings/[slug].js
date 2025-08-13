@@ -1,5 +1,5 @@
 // pages/listings/[slug].js
-import ListingLanding from "@/components/listings/ListingLanding";
+import ListingLanding from "@/components/listingsLanding/ListingLanding";
 import axios from "axios";
 import { NextSeo } from "next-seo";
 

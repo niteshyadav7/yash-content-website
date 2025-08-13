@@ -7,23 +7,31 @@ import ServicesSection from "./ServiceSection";
 import AppDetailContent from "./AppDetailContent";
 import FeaturedCarousel from "./FeaturedCarousel";
 
-const Body = ({ cityId }) => {
-  // const cityId = 6267;
+const Body = ({
+  cityId,
+  featuredListings,
+  manageFreeListingContent,
+  reachLocalCustomersContent,
+  simpleStepsSection,
+  simpleStepsSteps,
+  ctaData,
+  services,
+  appContent,
+}) => {
   return (
     <div>
-      <main className="overflow-auto px-2 sm:px-4 lg:px-10 xl:px-16 mx-auto max-w-full">
-        <FeaturedCarousel cityId={cityId} />
-        <ManageFreeListing />
-        <ReachLocalCustomers />
-        <SimpleStepsSection />
-      </main>
+      <FeaturedCarousel cityId={cityId} featuredListings={featuredListings} />
+      <ManageFreeListing content={manageFreeListingContent} />
+      <ReachLocalCustomers content={reachLocalCustomersContent} />
+      <SimpleStepsSection
+        section={simpleStepsSection}
+        steps={simpleStepsSteps}
+      />
 
-      <ReadyToGetStarted />
+      <ReadyToGetStarted ctaData={ctaData} />
 
-      <main className="overflow-auto px-2 sm:px-4 lg:px-10 xl:px-16 mx-auto max-w-full">
-        <ServicesSection />
-        <AppDetailContent />
-      </main>
+      <ServicesSection services={services} />
+      <AppDetailContent appContent={appContent} />
     </div>
   );
 };

@@ -1,39 +1,6 @@
-import React, { useEffect, useState } from "react";
-import axios from "axios";
-
-const SimpleStepsSection = () => {
-  const [section, setSection] = useState(null);
-  const [steps, setSteps] = useState([]);
-
-  useEffect(() => {
-    const fetchStepsData = async () => {
-      try {
-        const res = await axios.get(
-          "https://backend.onedialusa.com/api/detail-content"
-        );
-        const data = res.data;
-
-        const sectionData = data.find(
-          (item) => item.content_type === "section" && item.is_active === 1
-        );
-        const stepsData = data
-          .filter(
-            (item) => item.content_type === "step" && item.is_active === 1
-          )
-          .sort((a, b) => a.order_number - b.order_number);
-
-        setSection(sectionData);
-        setSteps(stepsData);
-      } catch (error) {
-        console.error("Error fetching steps data:", error);
-      }
-    };
-
-    fetchStepsData();
-  }, []);
-
+const SimpleStepsSection = ({ section, steps }) => {
   if (!section) {
-    return <div className="text-center py-16">Loading...</div>;
+    return <div className="text-center py-16">No data available</div>;
   }
 
   return (

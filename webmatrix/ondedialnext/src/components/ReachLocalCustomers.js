@@ -1,32 +1,8 @@
+import React from "react";
 
-
-import React, { useEffect, useState } from "react";
-import axios from "axios";
-
-const ReachLocalCustomers = () => {
-  const [content, setContent] = useState(null);
-
-  useEffect(() => {
-    const fetchBusinessContent = async () => {
-      try {
-        const res = await axios.get(
-          "https://backend.onedialusa.com/api/business-content"
-        );
-        const data = res.data;
-
-        if (data && data.length > 0 && data[0].is_active === 1) {
-          setContent(data[0]);
-        }
-      } catch (error) {
-        console.error("Error fetching business content:", error);
-      }
-    };
-
-    fetchBusinessContent();
-  }, []);
-
+const ReachLocalCustomers = ({ content }) => {
   if (!content) {
-    return <div className="text-center py-16">Loading...</div>;
+    return <div className="text-center py-16">No content available.</div>;
   }
 
   return (
@@ -44,18 +20,12 @@ const ReachLocalCustomers = () => {
                 ),
               }}
             />
-
             <p
               className="text-center mx-auto max-w-2xl leading-relaxed text-base text-gray-700"
               style={{ width: "400px" }}
             >
               {content.paragraph}
             </p>
-            {/* <a href={content.link_url}>
-              <button className="bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition duration-200 shadow-lg hover:shadow-xl text-center mx-auto max-w-2xl leading-relaxed text-base ">
-                {content.link_text}
-              </button>
-            </a> */}
             {content.link_text && content.link_url && (
               <a
                 href={content.link_url}
@@ -69,11 +39,6 @@ const ReachLocalCustomers = () => {
           {/* Image */}
           <div className="order-1 lg:order-2">
             <div className="relative">
-              {/* <img
-                src={content.image_url.startsWith('http') ? content.image_url : `https://backend.onedialusa.com${content.image_url}`}
-                alt="Business promo"
-                className="rounded-lg shadow-2xl w-full h-auto"
-              /> */}
               <img
                 src="https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=800"
                 alt="Business meeting and collaboration"

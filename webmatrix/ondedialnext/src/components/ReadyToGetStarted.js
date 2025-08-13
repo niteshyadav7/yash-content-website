@@ -1,26 +1,7 @@
-import React, { useEffect, useState } from "react";
-import axios from "axios";
+import React from "react";
 import Link from "next/link";
 
-const ReadyToGetStarted = () => {
-  const [ctaData, setCtaData] = useState(null);
-
-  useEffect(() => {
-    const fetchCTAContent = async () => {
-      try {
-        const res = await axios.get(
-          "https://backend.onedialusa.com/api/cta-content"
-        );
-        const activeCTA = res.data.find((item) => item.is_active === 1);
-        setCtaData(activeCTA);
-      } catch (error) {
-        console.error("Failed to fetch CTA content:", error);
-      }
-    };
-
-    fetchCTAContent();
-  }, []);
-
+const ReadyToGetStarted = ({ ctaData }) => {
   if (!ctaData) return null;
 
   return (

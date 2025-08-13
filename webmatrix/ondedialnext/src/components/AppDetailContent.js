@@ -1,30 +1,10 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 
-const AppDetailContent = () => {
-  const [appContent, setAppContent] = useState(null);
-
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const res = await fetch(
-          "https://backend.onedialusa.com/api/app-detail-content"
-        );
-        const data = await res.json();
-        if (Array.isArray(data) && data.length > 0) {
-          setAppContent(data[0]);
-        }
-      } catch (error) {
-        console.error("Error fetching app content:", error);
-      }
-    };
-
-    fetchData();
-  }, []);
-
+const AppDetailContent = ({ appContent }) => {
   if (!appContent) return null;
 
   return (
-    <section className="  py-16 px-4">
+    <section className="py-16 px-4">
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           {/* Left side - image */}
@@ -32,7 +12,7 @@ const AppDetailContent = () => {
             <img
               src="https://onedialusa.com/img/mobileApp.avif"
               alt="Mobile App"
-              className="w-full h-full object-cover rounded-3xl "
+              className="w-full h-full object-cover rounded-3xl"
             />
           </div>
 
@@ -67,12 +47,8 @@ const AppDetailContent = () => {
                 <img
                   src={appContent.playstore_image}
                   alt="Play Store"
-                  className="w-full h-full object-cover rounded-4xl "
+                  className="w-full h-full object-cover rounded-4xl"
                 />
-                {/* <div>
-                  <div className="text-xs">GET IT ON</div>
-                  <div className="text-lg font-semibold">Google Play</div>
-                </div> */}
               </a>
 
               <a
@@ -84,12 +60,8 @@ const AppDetailContent = () => {
                 <img
                   src={appContent.appstore_image}
                   alt="App Store"
-                  className="w-full h-full object-cover rounded-4xl "
+                  className="w-full h-full object-cover rounded-4xl"
                 />
-                {/* <div>
-                  <div className="text-xs">Available on the</div>
-                  <div className="text-lg font-semibold">App Store</div>
-                </div> */}
               </a>
             </div>
           </div>

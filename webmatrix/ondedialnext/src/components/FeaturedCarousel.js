@@ -1,12 +1,10 @@
-import React, { useState, useEffect } from "react";
+import React from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
-import axios from "axios";
 import { Navigation, Pagination, Autoplay } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 import Link from "next/link";
-import { useRouter } from "next/router";
 
 const img_data = "https://backend.onedialusa.com/assets/img/listing/";
 
@@ -23,46 +21,8 @@ const RatingStars = ({ rating }) => (
   </div>
 );
 
-const FeaturedCarousel = ({ cityId }) => {
-  const [filteredListings, setFilteredListings] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const router = useRouter();
-
-  const fetchData = async () => {
-    try {
-      const res = await axios.get(
-        "https://backend.onedialusa.com/api/listings"
-      );
-      const listings = res?.data?.listings || [];
-      const filtered = listings.filter((item) => item.city_id === cityId);
-
-      setFilteredListings(filtered);
-    } catch (error) {
-      console.error("Failed to fetch listings:", error);
-    } finally {
-      setLoading(false); // data fetching done
-    }
-  };
-
-  useEffect(() => {
-    fetchData();
-  }, []);
-  console.log(filteredListings);
-
-  if (loading) {
-    return (
-      <div className="h-[400px] bg-gray-100 flex items-center justify-center">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
-          <p className="text-gray-600">
-            Loading listing carousel information...
-          </p>
-        </div>
-      </div>
-    );
-  }
-
-  if (filteredListings.length === 0) {
+const FeaturedCarousel = ({ featuredListings = [] }) => {
+  if (!featuredListings.length) {
     return (
       <div className="w-full px-4 py-6 text-center">
         <p>No featured listings available.</p>
@@ -71,7 +31,7 @@ const FeaturedCarousel = ({ cityId }) => {
   }
 
   return (
-    <div className="w-full px-4 py-6">
+    <div className="px-4 py-6">
       <h2 className="text-xl font-bold text-center mb-4 text-[#000000]">
         The Featured Listings
       </h2>
@@ -88,23 +48,24 @@ const FeaturedCarousel = ({ cityId }) => {
         autoplay={{ delay: 5000, disableOnInteraction: false }}
         loop={true}
       >
-        {filteredListings.map((listing, idx) => (
+        {featuredListings.map((listing, idx) => (
           <SwiperSlide key={idx}>
-            <Link href={"/listings/" + listing.slug}>
+            <Link href={`/listings/${encodeURIComponent(listing.slug)}`}>
               <div
-                className="relative w-full h-80 rounded-xl overflow-hidden cursor-pointer group shadow-lg bg-cover bg-center transition-transform duration-500 ease-in-out transform hover:scale-[1.02]"
+                className="relative rounded-xl overflow-hidden cursor-pointer group shadow-lg bg-cover bg-center transition-transform duration-500 ease-in-out transform hover:scale-[1.02] w-full aspect-[16/10]"
                 style={{
                   backgroundImage: `url(${img_data + listing?.feature_image})`,
                 }}
               >
                 <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/20 to-black/60 z-10"></div>
 
-                <div className="absolute top-3 left-2 z-20 flex gap-56">
-                  <span className="bg-blue-600 text-white text-xs px-2 py-1 rounded-full">
+                <div className="absolute top-3 left-2 z-20 flex gap-4 justify-between w-full pr-4">
+                  <span className="bg-blue-600 text-white text-xs px-1 rounded-sm">
                     <i className="fas fa-crown mr-1"></i> Premium
                   </span>
-                  <span className="bg-yellow-400 text-white text-xs px-2 py-1 rounded-full">
-                    <i className="fas fa-check-circle mr-1"></i> Verified
+                  <span className="bg-yellow-400 text-white text-xs px-1 rounded-sm">
+                    <i className="fas fa-check-circle mr-1"></i>
+                    <span> Verified</span>
                   </span>
                 </div>
 

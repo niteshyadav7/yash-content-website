@@ -119,5 +119,4 @@ export default function Home({
   );
 }
 
-
-// now this 
+// now this i am going to optimize my code for server side rendering

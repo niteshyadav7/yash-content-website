@@ -1,7 +1,7 @@
 import Link from "next/link";
 import React, { useMemo } from "react";
 import Style from "@/styles/productlistingdata.module.scss";
-import ProductLeft from "./ProductRight";
+import { convertToTitle } from "@/utils";
 
 const ProductListData = ({ key, itemList, index }, ref) => {
   const baseUrl = "https://backend.onedialusa.com/assets/img/listing/";
@@ -28,7 +28,7 @@ const ProductListData = ({ key, itemList, index }, ref) => {
     : "#";
 
   const whatsappUrl = "https://wa.me/919369212707?text=Hi%20there!";
-
+  const title = convertToTitle(listingItem.title);
   return (
     <>
       <div
@@ -47,7 +47,7 @@ const ProductListData = ({ key, itemList, index }, ref) => {
             <span>
               <img
                 src={getImageUrl()}
-                alt={listingItem?.title || "Default Image"}
+                alt={title || "Default Image"}
                 loading="lazy"
                 decoding="async"
                 className="w-full h-auto object-cover rounded-md"
@@ -75,12 +75,10 @@ const ProductListData = ({ key, itemList, index }, ref) => {
                 href={`/listings/${encodeURIComponent(listingItem.slug)}`}
                 className="block text-lg font-semibold hover:underline"
               >
-                {listingItem.title}
+                {title}
               </Link>
             ) : (
-              <span className="block text-lg font-semibold">
-                {listingItem.title}
-              </span>
+              <span className="block text-lg font-semibold">{title}</span>
             )}
 
             <div className={`${Style.itemDetail} flex flex-wrap gap-2 mt-2`}>

@@ -32,7 +32,7 @@ const FeaturedCarousel = ({ featuredListings = [] }) => {
 
   return (
     <div className="px-4 py-6">
-      <h2 className="text-xl font-bold text-center mb-4 text-[#000000]">
+      <h2 className="text-3xl font-bold text-center mb-4 text-[#000000]">
         The Featured Listings
       </h2>
       <Swiper

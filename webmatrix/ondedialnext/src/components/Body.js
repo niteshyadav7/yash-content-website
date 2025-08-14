@@ -20,7 +20,9 @@ const Body = ({
 }) => {
   return (
     <div>
-      <FeaturedCarousel cityId={cityId} featuredListings={featuredListings} />
+      <div className="mx-0 lg:mx-16 xl:mx-28">
+        <FeaturedCarousel cityId={cityId} featuredListings={featuredListings} />
+      </div>
       <ManageFreeListing content={manageFreeListingContent} />
       <ReachLocalCustomers content={reachLocalCustomersContent} />
       <SimpleStepsSection

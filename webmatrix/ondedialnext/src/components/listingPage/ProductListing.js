@@ -60,7 +60,7 @@ const ProductListing = ({ cityId, listings }) => {
       <div className={Style.blogGround}>
         <div className={Style.wrapper}>
           <div className={Style.breadcrumb}>
-            <Link href="/">Home</Link> <span> › </span> <span>Blog</span>
+            <Link href="/">Home</Link> <span> › </span> <span>listings</span>
           </div>
         </div>
       </div>

@@ -1,7 +1,18 @@
-import React from "react";
-
+import React, { memo } from "react";
 import { NextSeo } from "next-seo";
-import BlogLanding from "@/components/blogs/BlogLanding";
+import dynamic from "next/dynamic";
+
+// Lazy-load BlogLanding component
+const BlogLandingDynamic = dynamic(
+  () => import("@/components/blogs/BlogLanding"),
+  {
+    ssr: false,
+  }
+);
+
+// Simple in-memory cache for blogs
+let blogCache = {};
+const CACHE_TTL = 10 * 60 * 1000; // 10 minutes
 
 const BlogLandingPage = ({ slug, blogData, error }) => {
   const details = blogData?.details;
@@ -52,7 +63,7 @@ const BlogLandingPage = ({ slug, blogData, error }) => {
           </p>
         </div>
       ) : blogData ? (
-        <BlogLanding blogData={blogData} slug={slug} />
+        <BlogLandingDynamic blogData={blogData} slug={slug} />
       ) : (
         <div style={{ padding: "40px", textAlign: "center" }}>
           <h2>Blog Not Found</h2>
@@ -65,39 +76,35 @@ const BlogLandingPage = ({ slug, blogData, error }) => {
 
 export async function getServerSideProps(context) {
   const rawSlug = context.params?.slug;
-
-  if (!rawSlug || Array.isArray(rawSlug)) {
-    return { notFound: true };
-  }
+  if (!rawSlug || Array.isArray(rawSlug)) return { notFound: true };
 
   const slug = decodeURIComponent(rawSlug);
+
+  // Return cached blog if available
+  const now = Date.now();
+  if (blogCache[slug] && now - blogCache[slug].timestamp < CACHE_TTL) {
+    return { props: { slug, blogData: blogCache[slug].data } };
+  }
+
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 10000); // 10s timeout
 
   try {
     const res = await fetch(`https://backend.onedialusa.com/api/blog/${slug}`, {
       signal: controller.signal,
+      headers: { "User-Agent": "OneDialBot", Accept: "application/json" },
     });
     clearTimeout(timeout);
 
     if (!res.ok) {
       return res.status === 404
         ? { notFound: true }
-        : {
-            props: {
-              slug,
-              blogData: null,
-              error: true,
-            },
-          };
+        : { props: { slug, blogData: null, error: true } };
     }
 
     const json = await res.json();
     const rawData = json?.data;
-
-    if (!rawData?.details) {
-      return { notFound: true };
-    }
+    if (!rawData?.details) return { notFound: true };
 
     const sanitizedRecentBlogs = (rawData.recent_blogs || []).map(
       ({ content, ...rest }) => rest
@@ -109,22 +116,14 @@ export async function getServerSideProps(context) {
       categories: rawData.categories,
     };
 
-    return {
-      props: {
-        slug,
-        blogData,
-      },
-    };
+    // Save in cache
+    blogCache[slug] = { timestamp: now, data: blogData };
+
+    return { props: { slug, blogData } };
   } catch (error) {
     clearTimeout(timeout);
-    return {
-      props: {
-        slug,
-        blogData: null,
-        error: true,
-      },
-    };
+    return { props: { slug, blogData: null, error: true } };
   }
 }
 
-export default BlogLandingPage;
+export default memo(BlogLandingPage);

@@ -1,17 +1,22 @@
-// pages/blog/category/[category].jsx
-
-import FilterBlog from "@/components/blogs/FilterBlog";
+import React, { memo } from "react";
+import dynamic from "next/dynamic";
 import { NextSeo } from "next-seo";
 
+// Lazy-load FilterBlog
+const FilterBlogDynamic = dynamic(() => import("@/components/blogs/FilterBlog"), {
+  ssr: false,
+});
+
+// Simple in-memory cache
+let categoryBlogCache = {};
+const CACHE_TTL = 10 * 60 * 1000; // 10 minutes
+
 // Retry logic for fetch
-const fetchWithRetry = async (url, retries = 5, delay = 1000) => {
+const fetchWithRetry = async (url, retries = 2, delay = 1000) => { // reduce retries for SSR
   for (let attempt = 0; attempt <= retries; attempt++) {
     try {
       const res = await fetch(url, {
-        headers: {
-          "User-Agent": "OneDialBot",
-          Accept: "application/json",
-        },
+        headers: { "User-Agent": "OneDialBot", Accept: "application/json" },
       });
 
       if (res.ok) return res;
@@ -35,13 +40,18 @@ export const getServerSideProps = async (context) => {
   const categoryParam = context.params?.category;
   const queryPage = context.query?.page;
 
-  if (!categoryParam || typeof categoryParam !== "string") {
-    return { notFound: true };
-  }
+  if (!categoryParam || typeof categoryParam !== "string") return { notFound: true };
 
   const decodedCategory = decodeURIComponent(categoryParam);
   const encodedCategory = encodeURIComponent(decodedCategory);
   const currentPage = Number(queryPage) || 1;
+
+  // Cache key
+  const cacheKey = `${decodedCategory}-page-${currentPage}`;
+  const now = Date.now();
+  if (categoryBlogCache[cacheKey] && now - categoryBlogCache[cacheKey].timestamp < CACHE_TTL) {
+    return { props: categoryBlogCache[cacheKey].data };
+  }
 
   const apiUrl = `https://backend.onedialusa.com/api/blogs?category=${encodedCategory}&page=${currentPage}`;
 
@@ -49,50 +59,41 @@ export const getServerSideProps = async (context) => {
     const res = await fetchWithRetry(apiUrl);
     const data = await res.json();
 
-    if (!data?.blogs?.blogs?.data || !Array.isArray(data.blogs.blogs.data)) {
-      return { notFound: true };
-    }
+    if (!data?.blogs?.blogs?.data || !Array.isArray(data.blogs.blogs.data)) return { notFound: true };
 
     const blogPage = data.blogs.blogs;
 
-    const blogsByPage = {
-      [currentPage]: blogPage.data,
-    };
-
+    const blogsByPage = { [currentPage]: blogPage.data };
     const totalPages = blogPage.last_page || 1;
     const latestBlog = blogPage.data[0] || null;
 
-    // Build pagination buttons
+    // Pagination buttons
     const paginationButtons = [];
-
     if (totalPages <= 6) {
-      for (let i = 1; i <= totalPages; i++) {
-        paginationButtons.push(i);
-      }
+      for (let i = 1; i <= totalPages; i++) paginationButtons.push(i);
     } else {
       paginationButtons.push(1);
       if (currentPage > 3) paginationButtons.push("...");
-
       const start = Math.max(currentPage - 1, 2);
       const end = Math.min(currentPage + 1, totalPages - 1);
-      for (let i = start; i <= end; i++) {
-        paginationButtons.push(i);
-      }
-
+      for (let i = start; i <= end; i++) paginationButtons.push(i);
       if (currentPage < totalPages - 2) paginationButtons.push("...");
       paginationButtons.push(totalPages);
     }
 
-    return {
-      props: {
-        category: decodedCategory,
-        currentPage,
-        totalPages,
-        latestBlog,
-        blogsByPage,
-        paginationButtons,
-      },
+    const propsData = {
+      category: decodedCategory,
+      currentPage,
+      totalPages,
+      latestBlog,
+      blogsByPage,
+      paginationButtons,
     };
+
+    // Save to cache
+    categoryBlogCache[cacheKey] = { timestamp: now, data: propsData };
+
+    return { props: propsData };
   } catch (err) {
     console.error("Failed to fetch blog data:", err);
     return { notFound: true };
@@ -111,9 +112,9 @@ const FilterBlogPage = (props) => {
           category
         )}?page=${currentPage}`}
       />
-      <FilterBlog {...props} />
+      <FilterBlogDynamic {...props} />
     </>
   );
 };
 
-export default FilterBlogPage;
+export default memo(FilterBlogPage);

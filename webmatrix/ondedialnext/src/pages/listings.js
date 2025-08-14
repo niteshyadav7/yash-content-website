@@ -1,6 +1,44 @@
 import React from "react";
-import axios from "axios";
 import ProductListingMain from "@/components/listingPage/ProductListingMain";
+
+// Simple in-memory cache
+let cache = {};
+const CACHE_TTL = 60 * 10 * 1000; // 10 minutes
+
+export async function getServerSideProps() {
+  const cityId = 6267;
+  const now = Date.now();
+
+  // Check cache
+  if (cache.listings && now - cache.listings.timestamp < CACHE_TTL) {
+    return { props: { cityId, listings: cache.listings.data } };
+  }
+
+  try {
+    const res = await fetch("https://backend.onedialusa.com/api/listings", {
+      headers: { Connection: "keep-alive" },
+    });
+    const data = await res.json();
+
+    // Only pick required fields
+    const filteredListings = (data?.listings || [])
+      .filter((item) => item.city_id === cityId)
+      .map(({ slug, title, feature_image, address }) => ({
+        slug,
+        title,
+        feature_image,
+        address,
+      }));
+
+    // Save in cache
+    cache.listings = { timestamp: now, data: filteredListings };
+
+    return { props: { cityId, listings: filteredListings } };
+  } catch (error) {
+    console.error("❌ Failed to fetch listings:", error);
+    return { props: { cityId, listings: [] } };
+  }
+}
 
 const ListingPages = ({ cityId, listings }) => {
   return (
@@ -9,32 +47,5 @@ const ListingPages = ({ cityId, listings }) => {
     </main>
   );
 };
-
-export async function getServerSideProps() {
-  try {
-    const cityId = 6267;
-    const res = await axios.get("https://backend.onedialusa.com/api/listings");
-    console.log(res);
-
-    const filteredListings = (res.data?.listings || []).filter(
-      (item) => item.city_id === cityId
-    );
-
-    return {
-      props: {
-        cityId,
-        listings: filteredListings,
-      },
-    };
-  } catch (error) {
-    console.error("❌ Failed to fetch listings:", error);
-    return {
-      props: {
-        cityId: 6267,
-        listings: [],
-      },
-    };
-  }
-}
 
 export default ListingPages;

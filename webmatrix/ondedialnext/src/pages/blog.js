@@ -1,18 +1,24 @@
 import React, { memo } from "react";
 import { NextSeo } from "next-seo";
 import Head from "next/head";
-import Blog from "@/components/blogs/Blog";
+import dynamic from "next/dynamic";
 
-const MAX_RETRIES = 5;
+const MAX_RETRIES = 2; // reduce retries for SSR
+const CACHE_TTL = 10 * 60 * 1000; // 5 minutes
+
+// In-memory cache
+let cache = {};
+
+// Dynamic Blog component (lazy-loaded)
+const MemoizedBlog = dynamic(() => import("@/components/blogs/Blog"), {
+  ssr: false,
+});
 
 async function safeFetchWithRetry(url, retries = MAX_RETRIES, delay = 1000) {
   for (let attempt = 0; attempt <= retries; attempt++) {
     try {
       const res = await fetch(url, {
-        headers: {
-          "User-Agent": "OneDialBot",
-          Accept: "application/json",
-        },
+        headers: { "User-Agent": "OneDialBot", Accept: "application/json" },
       });
 
       if (res.status === 429) {
@@ -21,19 +27,12 @@ async function safeFetchWithRetry(url, retries = MAX_RETRIES, delay = 1000) {
         continue;
       }
 
-      if (!res.ok) {
-        console.warn(`❌ Failed: ${url} [${res.status}]`);
-        return null;
-      }
+      if (!res.ok) return null;
 
       return await res.json();
     } catch (err) {
-      console.error(`❌ Fetch error: ${url} - ${err.message}`);
-      if (attempt < retries) {
-        await new Promise((r) => setTimeout(r, delay * (attempt + 1)));
-      } else {
-        return null;
-      }
+      if (attempt < retries) await new Promise((r) => setTimeout(r, delay * (attempt + 1)));
+      else return null;
     }
   }
   return null;
@@ -45,24 +44,30 @@ function truncateToFiveLines(content = "") {
 
 export async function getServerSideProps(context) {
   const frontendPage = Number(context.query.page || 1);
+
+  const cacheKey = `blogs-page-${frontendPage}`;
+  const now = Date.now();
+
+  // Return cached data if available
+  if (cache[cacheKey] && now - cache[cacheKey].timestamp < CACHE_TTL) {
+    return { props: cache[cacheKey].data };
+  }
+
   const backendStartPage = (frontendPage - 1) * 4 + 1;
 
   const blogPageUrls = Array.from(
     { length: 4 },
-    (_, i) =>
-      `https://backend.onedialusa.com/api/blogs?page=${backendStartPage + i}`
+    (_, i) => `https://backend.onedialusa.com/api/blogs?page=${backendStartPage + i}`
   );
 
-  // Your new API to fetch
-  const singleBlogUrl = `https://backend.onedialusa.com/api/blog/first-class-top-10-auto-glass-service-in-houston`;
+  const singleBlogUrl =
+    "https://backend.onedialusa.com/api/blog/first-class-top-10-auto-glass-service-in-houston";
 
-  // Fetch all in parallel
   const [page1, page2, page3, page4, singleBlogRes] = await Promise.all([
     ...blogPageUrls.map((url) => safeFetchWithRetry(url)),
     safeFetchWithRetry(singleBlogUrl),
   ]);
 
-  // Extract blog data
   const rawBlogs = [
     ...(page1?.blogs?.blogs?.data || []),
     ...(page2?.blogs?.blogs?.data || []),
@@ -75,20 +80,21 @@ export async function getServerSideProps(context) {
     content: truncateToFiveLines(blog.content),
   }));
 
-  // Get categories from the single blog API
   const categories = singleBlogRes?.data?.categories;
-
   const totalBackendPages = page1?.blogs?.blogs?.last_page || 1;
   const totalFrontendPages = Math.ceil(totalBackendPages / 4);
 
-  return {
-    props: {
-      blogs,
-      totalPages: totalFrontendPages,
-      currentPage: frontendPage,
-      categories, // ✅ Pass categories to component
-    },
+  const propsData = {
+    blogs,
+    totalPages: totalFrontendPages,
+    currentPage: frontendPage,
+    categories,
   };
+
+  // Save to cache
+  cache[cacheKey] = { timestamp: now, data: propsData };
+
+  return { props: propsData };
 }
 
 const BlogPage = ({ blogs, totalPages, currentPage, categories }) => {
@@ -124,12 +130,10 @@ const BlogPage = ({ blogs, totalPages, currentPage, categories }) => {
         blogs={blogs}
         totalPages={totalPages}
         currentPage={currentPage}
-        categories={categories} // ✅ Passing categories to Blog component
+        categories={categories}
       />
     </>
   );
 };
 
-const MemoizedBlog = memo(Blog);
-
-export default BlogPage;
+export default memo(BlogPage);

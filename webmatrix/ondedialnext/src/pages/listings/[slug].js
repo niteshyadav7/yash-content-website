@@ -1,9 +1,19 @@
-// pages/listings/[slug].js
-import ListingLanding from "@/components/listingsLanding/ListingLanding";
-import axios from "axios";
+import React, { memo } from "react";
+import dynamic from "next/dynamic";
 import { NextSeo } from "next-seo";
+import axios from "axios";
 
-export default function ListingPage({ listing, slug }) {
+// Lazy-load ListingLanding to reduce SSR JS blocking
+const ListingLandingDynamic = dynamic(
+  () => import("@/components/listingsLanding/ListingLanding"),
+  { ssr: false }
+);
+
+// Simple in-memory cache for listings
+let listingCache = {};
+const CACHE_TTL = 10 * 60 * 1000; // 10 minutes
+
+const ListingPage = ({ listing, slug }) => {
   if (!listing) {
     return <div className="mt-14 text-center">No data found.</div>;
   }
@@ -12,9 +22,7 @@ export default function ListingPage({ listing, slug }) {
     <>
       <NextSeo
         title={slug || "Business Listing"}
-        description={
-          listing?.description?.slice(0, 160) || "View this business listing."
-        }
+        description={listing?.description?.slice(0, 160) || "View this business listing."}
         canonical={`https://onedialusa.com/listings/${slug}`}
         openGraph={{
           url: `https://onedialusa.com/listings/${slug}`,
@@ -32,23 +40,34 @@ export default function ListingPage({ listing, slug }) {
         }}
       />
 
-      <ListingLanding
+      <ListingLandingDynamic
         data={listing}
         baseURL="https://backend.onedialusa.com/assets/img/listing/"
         slug={slug}
       />
     </>
   );
-}
+};
 
 export async function getServerSideProps(context) {
   const { slug } = context.params;
+
+  // Return cached listing if exists
+  const now = Date.now();
+  if (listingCache[slug] && now - listingCache[slug].timestamp < CACHE_TTL) {
+    return { props: { listing: listingCache[slug].data, slug } };
+  }
 
   try {
     const res = await axios.get(
       `https://backend.onedialusa.com/api/listings/${slug}`
     );
     const listing = res.data?.listing || null;
+
+    // Save in cache
+    if (listing) {
+      listingCache[slug] = { timestamp: now, data: listing };
+    }
 
     return {
       props: {
@@ -66,3 +85,5 @@ export async function getServerSideProps(context) {
     };
   }
 }
+
+export default memo(ListingPage);

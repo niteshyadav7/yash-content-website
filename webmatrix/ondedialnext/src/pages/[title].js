@@ -1,6 +1,16 @@
-import StaticPages from "@/components/staticPages/StaticPages";
-import React from "react";
+import React, { memo } from "react";
+import dynamic from "next/dynamic";
 import { NextSeo } from "next-seo";
+
+// Lazy-load StaticPages component
+const StaticPagesDynamic = dynamic(
+  () => import("@/components/staticPages/StaticPages"),
+  { ssr: false }
+);
+
+// Simple in-memory cache
+let staticPageCache = {};
+const CACHE_TTL = 10 * 60 * 1000; // 10 minutes
 
 // Function to convert title into slug format
 const slugify = (text) =>
@@ -11,37 +21,41 @@ const slugify = (text) =>
     .replace(/\s+/g, "-");
 
 export async function getServerSideProps({ params }) {
+  const pageSlug = params?.title;
+  if (!pageSlug || typeof pageSlug !== "string") return { notFound: true };
+
+  // Return cached page if exists
+  const now = Date.now();
+  if (
+    staticPageCache[pageSlug] &&
+    now - staticPageCache[pageSlug].timestamp < CACHE_TTL
+  ) {
+    return { props: { pageData: staticPageCache[pageSlug].data } };
+  }
+
   try {
     const res = await fetch("https://backend.onedialusa.com/api/pages");
     const json = await res.json();
 
-    if (!json?.pages) {
-      return { notFound: true };
-    }
+    if (!json?.pages) return { notFound: true };
 
-    const matched = json.pages.find(
-      (page) => slugify(page.title) === params.title
-    );
+    const matched = json.pages.find((page) => slugify(page.title) === pageSlug);
+    if (!matched) return { notFound: true };
 
-    if (!matched) {
-      return { notFound: true };
-    }
+    // Save in cache
+    staticPageCache[pageSlug] = { timestamp: now, data: matched };
 
-    return {
-      props: {
-        pageData: matched,
-      },
-    };
+    return { props: { pageData: matched } };
   } catch (err) {
     console.error("Error fetching pages:", err);
     return { notFound: true };
   }
 }
 
-export default function PageByTitle({ pageData }) {
-  if (!pageData) {
-    return <p>Page not found</p>;
-  }
+const PageByTitle = ({ pageData }) => {
+  if (!pageData) return <p>Page not found</p>;
+
+  const pageUrl = `https://onedialusa.com/${slugify(pageData?.title || "")}`;
 
   return (
     <>
@@ -58,20 +72,21 @@ export default function PageByTitle({ pageData }) {
             pageData?.metaDescription ||
             pageData?.content?.slice(0, 160) ||
             "Default description",
-          url: `https://onedialusa.com/${slugify(pageData?.title || "")}`,
+          url: pageUrl,
           type: "article",
           article: {
-            publishedTime:
-              pageData?.createdAt || new Date().toISOString(),
-            modifiedTime:
-              pageData?.updatedAt || new Date().toISOString(),
+            publishedTime: pageData?.createdAt || new Date().toISOString(),
+            modifiedTime: pageData?.updatedAt || new Date().toISOString(),
           },
         }}
       />
-      <StaticPages
+
+      <StaticPagesDynamic
         title={pageData?.title || "Untitled Page"}
         content={pageData?.content || ""}
       />
     </>
   );
-}
+};
+
+export default memo(PageByTitle);

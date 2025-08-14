@@ -1,5 +1,20 @@
 import React, { useEffect, useState, useRef } from "react";
 import Style from "@/styles/image.module.scss";
+import { MapPin, Briefcase, Search, ArrowRight } from "lucide-react";
+import CategorySection from "./CategorySection";
+import {
+  faHouseChimney,
+  faDollarSign,
+  faUtensils,
+  faStethoscope,
+  faScaleBalanced,
+  faHelmetSafety,
+  faCar,
+  faTooth,
+  faHotel,
+  faGraduationCap,
+} from "@fortawesome/free-solid-svg-icons";
+import Link from "next/link";
 
 const ImageBox = () => {
   const [animateCursor] = useState(false);
@@ -95,7 +110,7 @@ const ImageBox = () => {
               </h2>
 
               <div className={Style.searchBoxContainer}>
-                <form className={Style.searchBox} >
+                <form className={Style.searchBox}>
                   <div className={Style.inputGroup}>
                     <i className="fa-solid fa-location-dot"></i>
                     <input
@@ -120,6 +135,61 @@ const ImageBox = () => {
                     <i className="fa-solid fa-magnifying-glass"></i>Search
                   </button>
                 </form>
+              </div>
+              <div className="flex justify-center mt-6">
+                <CategorySection
+                  icon={faHouseChimney}
+                  name={"Real Estate"}
+                  slug={"real-estate"}
+                />
+                <CategorySection
+                  icon={faDollarSign}
+                  name={"Finance"}
+                  slug={"finance"}
+                />
+                <CategorySection
+                  icon={faUtensils}
+                  name={"Restaurants"}
+                  slug={"restaurants"}
+                />
+                <CategorySection
+                  icon={faStethoscope}
+                  name={"Doctors"}
+                  slug={"doctors"}
+                />
+                <CategorySection
+                  icon={faScaleBalanced}
+                  name={"Lawyers"}
+                  slug={"lawyers"}
+                />
+                <CategorySection
+                  icon={faHelmetSafety}
+                  name={"Construction"}
+                  slug={"construction"}
+                />
+                <CategorySection
+                  icon={faCar}
+                  name={"Automotive"}
+                  slug={"automotive"}
+                />
+                <CategorySection
+                  icon={faTooth}
+                  name={"Dentist"}
+                  slug={"dentist"}
+                />
+                <CategorySection
+                  icon={faHotel}
+                  name={"Hotels"}
+                  slug={"hotels"}
+                />
+              </div>
+              <div className="text-center mt-8">
+                <Link href={"/category"}>
+                  <button className="text-white font-medium flex items-center gap-2 mx-auto hover:text-yellow-400 transition-colors cursor-pointer">
+                    All Categories
+                    <ArrowRight className="w-6 h-6 animate-wiggleX" />
+                  </button>
+                </Link>
               </div>
             </div>
           </div>

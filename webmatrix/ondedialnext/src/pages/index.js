@@ -12,7 +12,7 @@ export async function getServerSideProps() {
     detailRes,
     ctaRes,
     servicesRes,
-    appDetailRes, 
+    appDetailRes,
   ] = await Promise.all([
     fetch("https://backend.onedialusa.com/api/listings"),
     fetch("https://backend.onedialusa.com/api/claim-content"),
@@ -20,7 +20,7 @@ export async function getServerSideProps() {
     fetch("https://backend.onedialusa.com/api/detail-content"),
     fetch("https://backend.onedialusa.com/api/cta-content"),
     fetch("https://backend.onedialusa.com/api/our-services"),
-    fetch("https://backend.onedialusa.com/api/app-detail-content"), 
+    fetch("https://backend.onedialusa.com/api/app-detail-content"),
   ]);
 
   const [
@@ -30,7 +30,7 @@ export async function getServerSideProps() {
     detailData,
     ctaDataList,
     servicesData,
-    appDetailData, 
+    appDetailData,
   ] = await Promise.all([
     listingsRes.json(),
     claimRes.json(),
@@ -38,17 +38,19 @@ export async function getServerSideProps() {
     detailRes.json(),
     ctaRes.json(),
     servicesRes.json(),
-    appDetailRes.json(), 
+    appDetailRes.json(),
   ]);
 
-   const featuredListings = (listingsData?.listings || [])
+  const featuredListings = (listingsData?.listings || [])
     .filter((item) => item.city_id === cityId)
     .map(({ slug, feature_image, title, address }) => ({
       slug,
       feature_image,
       title,
       address,
-    }));
+    }))
+    // .sort(() => Math.random() - 0.5)
+    .slice(0, 20);
 
   const manageFreeListingContent =
     claimData.find((item) => item.is_active === 1) || null;

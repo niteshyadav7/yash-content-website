@@ -1,15 +1,18 @@
+// pages/category.js
 import React from "react";
 import { NextSeo } from "next-seo";
 import CategoryData from "@/components/category/CategoryData";
 
-// Simple in-memory cache
+// ✅ In-memory cache with dedupe
 const cache = {};
-const CACHE_TTL = 2 * 60 * 1000; // 2 minutes (same as revalidate)
+const CACHE_TTL = 30 * 60 * 1000; // 5 minutes
+let inflight = null;
 
-// Utility fetch with timeout
-async function fetchWithTimeout(url, timeout = 8000) {
+// ✅ Fast fetch with timeout
+async function fetchWithTimeout(url, timeout = 7000) {
   const controller = new AbortController();
   const id = setTimeout(() => controller.abort(), timeout);
+
   try {
     const res = await fetch(url, { signal: controller.signal });
     clearTimeout(id);
@@ -22,7 +25,7 @@ async function fetchWithTimeout(url, timeout = 8000) {
   }
 }
 
-const CategoryPage = ({ categories, listings }) => (
+const CategoryPage = ({ categories }) => (
   <>
     <NextSeo
       title="Explore Categories - One Dial"
@@ -50,53 +53,82 @@ const CategoryPage = ({ categories, listings }) => (
         cardType: "summary_large_image",
       }}
     />
-    <CategoryData categories={categories} listings={listings} />
+    <CategoryData categories={categories} />
   </>
 );
 
 export async function getStaticProps() {
   const now = Date.now();
 
-  // ✅ Use cached data if fresh
+  // ✅ Use cache if fresh
   if (cache.data && now - cache.timestamp < CACHE_TTL) {
-    return { props: cache.data, revalidate: 120 };
+    return { props: cache.data, revalidate: 300 };
   }
 
-  try {
-    const [categoriesData, listingsData] = await Promise.all([
-      fetchWithTimeout("https://backend.onedialusa.com/api/categories"),
-      fetchWithTimeout("https://backend.onedialusa.com/api/listings"),
-    ]);
+  // ✅ Prevent duplicate calls
+  if (inflight) return inflight;
 
-    const categories = (categoriesData?.categories ?? []).map((cat) => ({
-      id: cat.id,
-      name: cat.name,
-      slug: cat.slug,
-      subcategories: (cat.subcategories ?? []).map((sub) => ({
-        id: sub.id,
-        name: sub.name,
-        slug: sub.slug,
-      })),
-    }));
+  inflight = (async () => {
+    try {
+      // Fetch categories & lightweight listings
+      const [categoriesData, listingsData] = await Promise.all([
+        fetchWithTimeout("https://backend.onedialusa.com/api/categories"),
+        fetchWithTimeout(
+          "https://backend.onedialusa.com/api/listings?fields=id,category_id,subcategory_id,city_id,name"
+        ),
+      ]);
 
-    const listings = (listingsData?.listings ?? []).map((list) => ({
-      id: list.id,
-      category_id: list.category_id,
-      subcategory_id: list.subcategory_id,
-      category_name: list.category_name,
-    }));
+      const listings = (listingsData?.listings ?? []).filter(
+        (l) => l.city_id === 6267
+      );
 
-    const props = { categories, listings };
+      const allowedCategoryIds = new Set(listings.map((l) => l.category_id));
+      const allowedSubcategoryIds = new Set(
+        listings.map((l) => l.subcategory_id)
+      );
 
-    // ✅ Save in cache
-    cache.data = props;
-    cache.timestamp = now;
+      const categories = (categoriesData?.categories ?? [])
+        .filter((cat) => allowedCategoryIds.has(cat.id))
+        .map((cat) => {
+          const subcategories = (cat.subcategories ?? [])
+            .filter((sub) => allowedSubcategoryIds.has(sub.id))
+            .map((sub) => ({
+              id: sub.id,
+              name: sub.name,
+              slug: sub.slug,
+              // ✅ Keep only minimal info for faster payload
+              listings: listings
+                .filter((l) => l.subcategory_id === sub.id)
+                .slice(0, 10),
+            }));
 
-    return { props, revalidate: 120 };
-  } catch (error) {
-    console.error("❌ Error in getStaticProps:", error.message || error);
-    return { props: { categories: [], listings: [] }, revalidate: 120 };
-  }
+          return {
+            id: cat.id,
+            name: cat.name,
+            slug: cat.slug,
+            subcategories,
+            listings: listings
+              .filter((l) => l.category_id === cat.id && !l.subcategory_id)
+              .slice(0, 10),
+          };
+        });
+
+      const props = { categories };
+
+      // ✅ Cache
+      cache.data = props;
+      cache.timestamp = Date.now();
+
+      return { props, revalidate: 300 };
+    } catch (error) {
+      console.error("❌ Error in getStaticProps:", error.message || error);
+      return { props: { categories: [] }, revalidate: 300 };
+    } finally {
+      inflight = null;
+    }
+  })();
+
+  return inflight;
 }
 
 export default CategoryPage;

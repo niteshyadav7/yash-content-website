@@ -10,7 +10,7 @@ const StaticPagesDynamic = dynamic(
 
 // Simple in-memory cache
 let staticPageCache = {};
-const CACHE_TTL = 10 * 60 * 1000; // 10 minutes
+const CACHE_TTL = 30 * 60 * 1000; // 10 minutes
 
 // Function to convert title into slug format
 const slugify = (text) =>

@@ -12,7 +12,7 @@ const BlogLandingDynamic = dynamic(
 
 // Simple in-memory cache for blogs
 let blogCache = {};
-const CACHE_TTL = 10 * 60 * 1000; // 10 minutes
+const CACHE_TTL = 30 * 60 * 1000; // 10 minutes
 
 const BlogLandingPage = ({ slug, blogData, error }) => {
   const details = blogData?.details;

@@ -1,9 +1,12 @@
 import React from "react";
+import CategoryFilterStatic from "./CategoryFilterStatic";
 
-const CategorySubFilter = ({ slug }) => {
+const CategorySubFilter = ({ slug, cityId, listings }) => {
+  // console.log(listings);
+
   return (
     <>
-      <div>CategorySubFilter:{slug}</div>
+      <CategoryFilterStatic slug={slug} cityId={cityId} listings={listings} />
     </>
   );
 };

@@ -6,7 +6,7 @@ import { NextSeo } from "next-seo";
 
 // Simple in-memory cache
 let cache = {};
-const CACHE_TTL = 10 * 60 * 1000; // 10 minutes
+const CACHE_TTL = 30 * 60 * 1000; // 10 minutes
 
 export async function getServerSideProps(context) {
   const { slug } = context.params;

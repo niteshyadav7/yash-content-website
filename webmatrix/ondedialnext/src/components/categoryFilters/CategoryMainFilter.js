@@ -1,9 +1,10 @@
 import React from "react";
+import CategoryFilterStatic from "./CategoryFilterStatic";
 
-const CategoryMainFilter = ({ slug }) => {
+const CategoryMainFilter = ({ slug,cityId,listings }) => {
   return (
     <>
-      <div>CategoryMainFilter :{slug}</div>
+      <CategoryFilterStatic slug={slug} cityId={cityId} listings={listings}/>
     </>
   );
 };

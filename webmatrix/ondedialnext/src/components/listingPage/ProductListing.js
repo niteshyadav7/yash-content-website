@@ -64,7 +64,7 @@ const ProductListing = ({ cityId, listings }) => {
           </div>
         </div>
       </div>
-      <h1 class="text-3xl font-bold text-gray-800 py-[25]">
+      <h1 className="text-3xl font-bold text-gray-800 py-[25]">
         {listings.length} Total Items
       </h1>
       <div className="flex justify-start overflow-x-auto whitespace-nowrap">

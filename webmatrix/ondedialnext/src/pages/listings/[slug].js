@@ -11,7 +11,7 @@ const ListingLandingDynamic = dynamic(
 
 // Simple in-memory cache for listings
 let listingCache = {};
-const CACHE_TTL = 10 * 60 * 1000; // 10 minutes
+const CACHE_TTL = 30 * 60 * 1000; // 10 minutes
 
 const ListingPage = ({ listing, slug }) => {
   if (!listing) {

@@ -3,7 +3,7 @@ import ProductListingMain from "@/components/listingPage/ProductListingMain";
 
 // Simple in-memory cache
 let cache = {};
-const CACHE_TTL = 60 * 10 * 1000; // 10 minutes
+const CACHE_TTL = 60 * 30 * 1000; // 10 minutes
 
 export async function getServerSideProps() {
   const cityId = 6267;

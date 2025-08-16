@@ -1,7 +1,7 @@
 import React from "react";
 import Style from "@/styles/categoryleft.module.scss";
 
-const CategoryLeft = ({ localStates, listings }) => {
+const CategoryLeft = ({ localStates }) => {
   return (
     <div className={Style.leftAside}>
       <div className={Style.CategoryList}>
@@ -9,21 +9,27 @@ const CategoryLeft = ({ localStates, listings }) => {
           localStates.map((category) => {
             const categorySlug = category.slug;
 
-            const categoryListingsCount = listings.filter(
-              (item) => item.category_id === category.id
-            ).length;
+            // Count all listings: direct + subcategories
+            const categoryListingsCount =
+              (category.listings?.length ?? 0) +
+              (category.subcategories?.reduce(
+                (acc, sub) => acc + (sub.listings?.length ?? 0),
+                0
+              ) ?? 0);
 
             return (
               <div key={category.id} className={Style.CategoryBox}>
+                {/* Main Category */}
                 <div className={Style.CategoryCard}>
                   <a href={`/category/${categorySlug}`}>
                     {category.name} <span>({categoryListingsCount})</span>
                   </a>
                 </div>
 
+                {/* Subcategories */}
                 <div className={Style.SubCategoryList}>
-                  {category.subcategories
-                    ?.filter(
+                  {(category.subcategories ?? [])
+                    .filter(
                       (sub) =>
                         sub.name &&
                         sub.id &&
@@ -31,9 +37,7 @@ const CategoryLeft = ({ localStates, listings }) => {
                         sub.slug !== "deepak"
                     )
                     .map((subcategory) => {
-                      const subListingCount = listings.filter(
-                        (item) => item.subcategory_id === subcategory.id
-                      ).length;
+                      const subListingCount = subcategory.listings?.length ?? 0;
 
                       return (
                         <a

@@ -4,7 +4,7 @@ import Head from "next/head";
 import dynamic from "next/dynamic";
 
 const MAX_RETRIES = 2; // reduce retries for SSR
-const CACHE_TTL = 10 * 60 * 1000; // 5 minutes
+const CACHE_TTL = 30 * 60 * 1000; // 5 minutes
 
 // In-memory cache
 let cache = {};

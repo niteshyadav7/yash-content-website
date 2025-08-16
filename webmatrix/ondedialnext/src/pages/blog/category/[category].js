@@ -9,7 +9,7 @@ const FilterBlogDynamic = dynamic(() => import("@/components/blogs/FilterBlog"),
 
 // Simple in-memory cache
 let categoryBlogCache = {};
-const CACHE_TTL = 10 * 60 * 1000; // 10 minutes
+const CACHE_TTL = 30 * 60 * 1000; // 10 minutes
 
 // Retry logic for fetch
 const fetchWithRetry = async (url, retries = 2, delay = 1000) => { // reduce retries for SSR

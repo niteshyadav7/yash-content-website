@@ -16,3 +16,21 @@ export const convertToTitle = function (str) {
       .join(" ")
   );
 };
+
+export const toSlug = function (str) {
+  return str
+    .toLowerCase() // Convert to lowercase
+    .trim() // Remove leading/trailing spaces
+    .replace(/[^\w\s-]/g, "") // Remove special characters
+    .replace(/\s+/g, "-") // Replace spaces with -
+    .replace(/-+/g, "-"); // Replace multiple - with single -
+};
+
+export const fromSlug = function (slug) {
+  if (!slug || typeof slug !== "string") return ""; // return empty if invalid
+  return slug
+    .replace(/-/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/\b\w/g, (c) => c.toUpperCase());
+};

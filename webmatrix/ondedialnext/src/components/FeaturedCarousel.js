@@ -5,6 +5,7 @@ import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 import Link from "next/link";
+import { convertToTitle } from "@/utils";
 
 const img_data = "https://backend.onedialusa.com/assets/img/listing/";
 
@@ -71,7 +72,7 @@ const FeaturedCarousel = ({ featuredListings = [] }) => {
 
                 <div className="absolute bottom-0 left-0 right-0 p-4 z-20 text-white">
                   <h3 className="text-lg font-bold truncate">
-                    {listing.title}
+                    {convertToTitle(listing.title)}
                   </h3>
                   <p className="text-sm truncate">{listing.address}</p>
 

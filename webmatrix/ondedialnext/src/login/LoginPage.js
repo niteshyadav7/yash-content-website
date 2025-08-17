@@ -1,17 +1,20 @@
+"use client";
+
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Mail, Lock, LogIn } from "lucide-react";
 import { toast } from "react-toastify";
 import axios from "axios";
 
 const pics = "https://www.pressreleasepower.com/assets/images/logo.png";
 
-const LoginPage = function () {
+export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [rememberMe, setRememberMe] = useState(false);
   const [loading, setLoading] = useState(false);
-  const navigate = useNavigate();
+  const router = useRouter();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -23,11 +26,11 @@ const LoginPage = function () {
         "http://localhost:8080/api/auth/login",
         formData
       );
-      toast.success("Login successful!");
-      console.log(response);
 
-      localStorage.setItem("token", response.data.token); // Save token
-      navigate("/"); // Redirect to dashboard
+      toast.success("Login successful!");
+      localStorage.setItem("token", response.data.token);
+
+      router.push("/admin"); // Navigate to dashboard/home
     } catch (error) {
       console.error("Login error:", error);
       toast.error(error.response?.data?.message || "Login failed!");
@@ -85,7 +88,7 @@ const LoginPage = function () {
               />
               Remember Me
             </label>
-            <Link className="text-[#3c8dbc] hover:text-green-600">
+            <Link href="/forgot-password" className="text-[#3c8dbc] hover:text-green-600">
               Forgot Password?
             </Link>
           </div>
@@ -104,6 +107,4 @@ const LoginPage = function () {
       </div>
     </div>
   );
-};
-
-export default LoginPage;
+}

@@ -1,8 +1,8 @@
 // src/features/blog/BlogForm.jsx
 import React, { useState, useEffect } from "react";
-import { categoryApi } from "../categories/categoryApi";
+import { blogApi } from "./blogApi";
 import { subCategoryApi } from "../subcategories/subCategoryApi";
-import { blogApi } from "./blogApi"; // NOTE: updated to match your fetch-based blogApi
+import { categoryApi } from "../categories/categoryApi";
 
 function BlogForm({ blog, onBack, onSave }) {
   const [formData, setFormData] = useState({
@@ -11,7 +11,7 @@ function BlogForm({ blog, onBack, onSave }) {
     content: "",
     image: "",
     category: "",
-    subCategory: "" || "N/A",
+    subCategory: null,   // ✅ default is null (optional)
     status: "active",
   });
 
@@ -27,9 +27,6 @@ function BlogForm({ blog, onBack, onSave }) {
           categoryApi.getAll(),
           subCategoryApi.getAll(),
         ]);
-        // console.log(catRes.data[0].name);
-        // console.log(subRes.data[0].name);
-
         setCategories(catRes?.data);
         setSubCategories(subRes?.data);
       } catch (err) {
@@ -40,10 +37,13 @@ function BlogForm({ blog, onBack, onSave }) {
   }, []);
 
   useEffect(() => {
-    if (blog) setFormData(blog);
+    if (blog) {
+      setFormData({
+        ...blog,
+        subCategory: blog.subCategory || null, // ✅ ensure null if missing
+      });
+    }
   }, [blog]);
-
-  // console.log(categories, subCategories);
 
   const generateSlug = (title) =>
     title
@@ -55,8 +55,11 @@ function BlogForm({ blog, onBack, onSave }) {
 
   const handleChange = (e) => {
     const { name, value } = e.target;
+
     if (name === "title") {
       setFormData({ ...formData, title: value, slug: generateSlug(value) });
+    } else if (name === "subCategory") {
+      setFormData({ ...formData, subCategory: value || null }); // ✅ empty → null
     } else {
       setFormData({ ...formData, [name]: value });
     }
@@ -67,12 +70,18 @@ function BlogForm({ blog, onBack, onSave }) {
     setIsLoading(true);
     setError("");
     try {
-      if (blog) {
-        await blogApi.update(blog.slug, formData);
-      } else {
-        await blogApi.create(formData);
+      const payload = { ...formData };
+
+      if (!payload.subCategory) {
+        delete payload.subCategory; // ✅ remove if null
       }
-      onSave(); // callback after save
+
+      if (blog) {
+        await blogApi.update(blog.slug, payload);
+      } else {
+        await blogApi.create(payload);
+      }
+      onSave();
     } catch (err) {
       setError("Failed to save blog.");
     } finally {
@@ -88,6 +97,7 @@ function BlogForm({ blog, onBack, onSave }) {
       {error && <p className="text-red-600 mb-2">{error}</p>}
 
       <form onSubmit={handleSubmit} className="space-y-4">
+        {/* Title */}
         <div>
           <label className="block text-sm font-medium">Title</label>
           <input
@@ -100,6 +110,7 @@ function BlogForm({ blog, onBack, onSave }) {
           />
         </div>
 
+        {/* Slug */}
         <div>
           <label className="block text-sm font-medium">Slug</label>
           <input
@@ -112,6 +123,7 @@ function BlogForm({ blog, onBack, onSave }) {
           />
         </div>
 
+        {/* Content */}
         <div>
           <label className="block text-sm font-medium">Content</label>
           <textarea
@@ -123,6 +135,7 @@ function BlogForm({ blog, onBack, onSave }) {
           />
         </div>
 
+        {/* Image */}
         <div>
           <label className="block text-sm font-medium">Image URL</label>
           <input
@@ -134,6 +147,7 @@ function BlogForm({ blog, onBack, onSave }) {
           />
         </div>
 
+        {/* Category */}
         <div>
           <label className="block text-sm font-medium">Category</label>
           <select
@@ -152,17 +166,18 @@ function BlogForm({ blog, onBack, onSave }) {
           </select>
         </div>
 
+        {/* SubCategory (Optional) */}
         <div>
           <label className="block text-sm font-medium">
             SubCategory : <span className="text-red-400">Optional</span>
           </label>
           <select
             name="subCategory"
-            value={formData.subCategory}
+            value={formData.subCategory || ""}
             onChange={handleChange}
             className="w-full border px-3 py-2 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
           >
-            <option value="">Select SubCategory</option>
+            <option value="">N/A</option> {/* ✅ N/A option sends null */}
             {subCategories.map((sub) => (
               <option key={sub._id} value={sub._id}>
                 {sub.name}
@@ -171,6 +186,7 @@ function BlogForm({ blog, onBack, onSave }) {
           </select>
         </div>
 
+        {/* Status */}
         <div>
           <label className="block text-sm font-medium">Status</label>
           <select
@@ -184,6 +200,7 @@ function BlogForm({ blog, onBack, onSave }) {
           </select>
         </div>
 
+        {/* Buttons */}
         <div className="flex justify-between pt-4">
           <button
             type="submit"

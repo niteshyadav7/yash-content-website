@@ -5,12 +5,14 @@ import ProductRight from "./ProductRight";
 import Link from "next/link";
 import Style from "@/styles/blog.module.scss";
 import SortDropdown from "./SortDropdown";
+import { fromSlug } from "@/utils";
 
-const ProductListing = ({ cityId, listings }) => {
+const ProductListing = ({ cityId, listings, mt, slug }) => {
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 9;
 
   const totalPages = Math.ceil(listings.length / itemsPerPage);
+  const categoryName = fromSlug(slug);
 
   const indexOfLastItem = currentPage * itemsPerPage;
   const indexOfFirstItem = indexOfLastItem - itemsPerPage;
@@ -52,20 +54,24 @@ const ProductListing = ({ cityId, listings }) => {
     }
     return pages;
   };
-  console.log(listings);
+  // console.log(listings);
 
   return (
     <>
-      <div className="mt-20"></div>
+      <div className={`${mt}`}></div>
       <div className={Style.blogGround}>
         <div className={Style.wrapper}>
-          <div className={Style.breadcrumb}>
-            <Link href="/">Home</Link> <span> › </span> <span>listings</span>
-          </div>
+          {mt !== "mt-[1px]" && (
+            <div className={Style.breadcrumb}>
+              <Link href="/">Home</Link> <span> › </span> <span>listings</span>
+            </div>
+          )}
         </div>
       </div>
-      <h1 className="text-3xl font-bold text-gray-800 py-[25]">
-        {listings.length} Total Items
+      <h1 className="text-3xl font-bold text-gray-800 py-[25px]">
+        {mt === "mt-[1px]"
+          ? `${listings.length} Top-Rated ${categoryName} Listings in the Miami`
+          : `${listings.length} Total Items`}
       </h1>
       <div className="flex justify-start overflow-x-auto whitespace-nowrap">
         <div className="flex gap-4 items-center">
@@ -113,7 +119,7 @@ const ProductListing = ({ cityId, listings }) => {
                 <button
                   onClick={() => handlePageChange(currentPage - 1)}
                   disabled={currentPage === 1}
-                  className={`px-5 py-2 rounded-md border ${
+                  className={`px-5 py-2 cursor-pointer rounded-md border ${
                     currentPage === 1
                       ? "bg-gray-200 text-gray-500 cursor-not-allowed"
                       : "bg-white hover:bg-[#007bff]"
@@ -130,7 +136,7 @@ const ProductListing = ({ cityId, listings }) => {
                       typeof page === "number" && handlePageChange(page)
                     }
                     disabled={page === "..."}
-                    className={`px-5 py-2 rounded-md border ${
+                    className={`px-5 py-2 cursor-pointer rounded-md border ${
                       page === currentPage
                         ? "bg-blue-500 text-white"
                         : page === "..."
@@ -146,7 +152,7 @@ const ProductListing = ({ cityId, listings }) => {
                 <button
                   onClick={() => handlePageChange(currentPage + 1)}
                   disabled={currentPage === totalPages}
-                  className={`px-5 py-2 rounded-md border ${
+                  className={`px-5 py-2 cursor-pointer rounded-md border ${
                     currentPage === totalPages
                       ? "bg-gray-200 text-gray-500 cursor-not-allowed"
                       : "bg-white hover:bg-[#007bff]"

@@ -3,7 +3,7 @@ import React from "react";
 import Style from "@/styles/categoryfilter.module.scss";
 import Link from "next/link";
 import { fromSlug } from "@/utils";
-import CategoryData from "../category/CategoryData";
+// import CategoryData from "../category/CategoryData";
 import ProductListingMain from "../listingPage/ProductListingMain";
 
 const defaultImages = [
@@ -13,7 +13,7 @@ const defaultImages = [
   "https://t4.ftcdn.net/jpg/01/14/62/09/360_F_114620950_cVKI6ECnKJLdO2RD4uGM0OLebRD5opOG.jpg",
 ];
 
-const CategoryFilterStatic = ({ slug, cityId, listings }) => {
+const CategoryFilterStatic = ({ slug, cityId, listings, mt }) => {
   // Pick a random image on every page load
   const randomIndex = Math.floor(Math.random() * defaultImages.length);
   const backgroundImage = defaultImages[randomIndex];
@@ -41,7 +41,12 @@ const CategoryFilterStatic = ({ slug, cityId, listings }) => {
           </div>
         </div>
         {/* filter */}
-        <ProductListingMain listings={listings} cityId={cityId} />
+        <ProductListingMain
+          listings={listings}
+          cityId={cityId}
+          mt={mt}
+          slug={slug}
+        />
       </div>
     </div>
   );

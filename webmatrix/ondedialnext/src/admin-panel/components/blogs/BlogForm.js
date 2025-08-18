@@ -11,7 +11,7 @@ function BlogForm({ blog, onBack, onSave }) {
     content: "",
     image: "",
     category: "",
-    subCategory: null,   // ✅ default is null (optional)
+    subCategory: null,
     status: "active",
   });
 
@@ -73,7 +73,7 @@ function BlogForm({ blog, onBack, onSave }) {
       const payload = { ...formData };
 
       if (!payload.subCategory) {
-        delete payload.subCategory; // ✅ remove if null
+        delete payload.subCategory;
       }
 
       if (blog) {

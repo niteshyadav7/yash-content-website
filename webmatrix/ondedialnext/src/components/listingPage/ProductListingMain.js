@@ -1,11 +1,11 @@
 import useFetch from "@/hooks/useFetch";
 import ProductListing from "./ProductListing";
 
-const ProductListingMain = ({ cityId, listings }) => {
+const ProductListingMain = ({ cityId, listings, mt, slug }) => {
   return (
-    <div className="">
-      <ProductListing listings={listings} cityId={cityId} />
-    </div>
+    <main className="overflow-auto px-2 sm:px-4 lg:px-10 xl:px-36 mx-auto max-w-full ">
+      <ProductListing listings={listings} cityId={cityId} mt={mt} slug={slug} />
+    </main>
   );
 };
 

@@ -13,10 +13,7 @@ export async function getServerSideProps(context) {
   const now = Date.now();
 
   // ✅ Serve cached data if fresh
-  if (
-    cache[mainCategory] &&
-    now - cache[mainCategory].timestamp < CACHE_TTL
-  ) {
+  if (cache[mainCategory] && now - cache[mainCategory].timestamp < CACHE_TTL) {
     return {
       props: {
         cityId,
@@ -72,12 +69,13 @@ export async function getServerSideProps(context) {
 
 export default function MainCategoryPage({ cityId, listings, mainCategory }) {
   return (
-    <main className="overflow-auto px-2 sm:px-4 lg:px-10 xl:px-36 mx-auto max-w-full mt-20">
-      <CategoryMainFilter
-        slug={mainCategory}
-        cityId={cityId}
-        listings={listings}
-      />
-    </main>
+    // <main className="overflow-auto px-2 sm:px-4 lg:px-10 xl:px-36 mx-auto max-w-full mt-20">
+    <CategoryMainFilter
+      slug={mainCategory}
+      cityId={cityId}
+      listings={listings}
+      mt={"mt-[1px]"}
+    />
+    // </main>
   );
 }

@@ -73,9 +73,9 @@ const ListingCategoryPage = ({ cityId, slug, categoryName, listings }) => {
         }}
       />
 
-      <main className="overflow-auto px-2 sm:px-4 lg:px-10 xl:px-36 mx-auto max-w-full">
-        <ProductListingMain cityId={cityId} listings={listings} />
-      </main>
+      {/* <main className="overflow-auto px-2 sm:px-4 lg:px-10 xl:px-36 mx-auto max-w-full"> */}
+      <ProductListingMain cityId={cityId} listings={listings} mt={"mt-20"} />
+      {/* </main> */}
     </>
   );
 };

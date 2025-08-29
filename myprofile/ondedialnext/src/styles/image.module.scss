@@ -1,0 +1,312 @@
+.Imagebox {
+  display: block;
+  .wrapper {
+    display: block;
+    width: 100%;
+    .Image {
+      display: block;
+      width: 100%;
+      position: relative;
+      background-image: linear-gradient(135deg, #0678b1 0%, #0e3d74 100%);
+      height: calc(var(--vh, 1vh) * 100);
+      @media (min-width: 1024px) {
+        height: calc(var(--vh, 1vh) * 100);
+        min-height: 700px;
+      }
+      .text {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        left: 0;
+        width: 100%;
+        z-index: 2;
+        .content {
+          width: 1200px;
+          margin: auto;
+          text-align: center;
+          margin-top: 60px;
+          h2 {
+            font-size: 45px;
+            color: #fff;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            font-weight: 500;
+            .typedText {
+              position: relative;
+              color: orange;
+              white-space: nowrap;
+              overflow: hidden;
+              padding-right: 10px;
+              font-size: 45px;
+              display: inline-block;
+              &::after {
+                content: "";
+                position: absolute;
+                right: 4px;
+                top: 15%;
+                width: 4px;
+                height: 80%;
+                background-color: orange;
+                opacity: 1;
+              }
+              &.animateCursor::after {
+                animation: blink-cursor 1s steps(2, start) infinite;
+              }
+            }
+
+            @keyframes blink-cursor {
+              0%,
+              50% {
+                background-color: orange;
+              }
+              50.1%,
+              100% {
+                background-color: transparent;
+              }
+            }
+          }
+
+          .searchBoxContainer {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            .searchBox {
+              display: flex;
+              align-items: center;
+              background: white;
+              box-shadow: 0px 6px 12px rgba(0, 0, 0, 5);
+              border-radius: 5px;
+              padding: 10px;
+              width: 85%;
+              max-width: 800px;
+              box-shadow: 0 0 0px rgba(255, 0, 0, 0);
+              animation: holiRedBorder 10s infinite ease-in-out;
+              border: solid 2px transparent;
+              & .errorBorder {
+                border-color: red !important;
+              }
+              @keyframes holiRedBorder {
+                0% {
+                  box-shadow: 0 0 0px rgba(255, 0, 0, 0);
+                }
+                50% {
+                  box-shadow: 0 0 15px rgba(255, 0, 0, 0.8);
+                }
+                100% {
+                  box-shadow: 0 0 0px rgba(255, 0, 0, 0);
+                }
+              }
+              .inputGroup {
+                display: flex;
+                align-items: center;
+                background: #fff;
+                padding: 15px 15px;
+                border-radius: 10px;
+                margin-right: 10px;
+                flex-grow: 1;
+                gap: 8px;
+                position: relative;
+                i {
+                  font-size: 18px;
+                  color: #0678b1;
+                }
+                input {
+                  border: none;
+                  outline: none;
+                  background: transparent;
+                  font-size: 16px;
+                  width: 100%;
+                  color: #000;
+                }
+                .dropdown {
+                  position: absolute;
+                  max-height: 400px;
+                  overflow-y: scroll;
+                  top: 59px;
+                  width: 100%;
+                  background: white;
+                  box-shadow: 0px 6px 12px rgba(0, 0, 0, 1);
+                  left: 0;
+                  z-index: 9;
+                  border: solid 1px #ddd;
+                  border-radius: 5px;
+                  &::-webkit-scrollbar {
+                    width: 6px;
+                  }
+
+                  &::-webkit-scrollbar-thumb {
+                    background-color: #ddd;
+                    border-radius: 10px;
+                  }
+
+                  &::-webkit-scrollbar-thumb:hover {
+                    background-color: #555;
+                  }
+                  ul {
+                    display: block;
+                    margin: 0;
+                    list-style: none;
+                    margin: 0;
+                    padding: 0;
+                    li {
+                      padding: 10px 20px;
+                      text-align: left;
+                      transition: 0.6s;
+                      border-bottom: solid 2px #ddd;
+                      cursor: pointer;
+                      font-size: 16px;
+                      display: block;
+                      color: #444;
+                      font-weight: 500;
+                      &:hover {
+                        background: #0056b3;
+                        color: #fff;
+                      }
+                    }
+                  }
+                }
+              }
+              .searchButton {
+                background: #0678b1;
+                color: white;
+                border: none;
+                padding: 15px 30px;
+                font-size: 16px;
+                font-weight: bold;
+                text-transform: capitalize;
+                cursor: pointer;
+                border-radius: 5px;
+                display: flex;
+                align-items: center;
+                transition: background 0.3s ease-in-out;
+                &:hover {
+                  background: #0056b3;
+                }
+                i {
+                  margin-right: 8px;
+                }
+              }
+            }
+          }
+          .Category {
+            display: block;
+            margin-top: 70px;
+            width: 100%;
+            ul {
+              display: flex;
+              list-style: none;
+              gap: 4px;
+              justify-content: center;
+              align-items: center;
+              li {
+                height: 100px;
+                width: 100px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                background: rgba(255, 255, 255, 0.2);
+                border-radius: 10px;
+                a {
+                  text-decoration: none;
+                  display: block;
+                  i {
+                    color: #4db7fe;
+                    font-size: 30px;
+                  }
+                  span {
+                    font-size: 11px;
+                    color: #fff;
+                    font-weight: 200;
+                    display: block;
+                    padding: 5px 4px;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media only screen and (max-width: 768px) and (min-width: 360px) {
+  .Imagebox {
+    display: none;
+    .wrapper {
+      .Image {
+        height: auto;
+        padding: 50px 0px;
+        .text {
+          position: relative;
+          top: unset;
+          transform: unset;
+          .content {
+            width: 100%;
+            padding: 0px 10px;
+            h2 {
+              font-size: 22px;
+            }
+            .searchBoxContainer {
+              padding: 20px 0px;
+              .searchBox {
+                flex-direction: column;
+                padding: 15px;
+                width: 100%;
+                .inputGroup {
+                  width: 100%;
+                  margin: 8px 0;
+                }
+                .searchButton {
+                  width: 100%;
+                  justify-content: center;
+                }
+              }
+            }
+          }
+        }
+      }
+      .video {
+        .mainbox {
+          margin-left: 10px;
+          margin-right: 10px;
+        }
+      }
+    }
+  }
+}
+
+@media only screen and (max-width: 992px) and (min-width: 769px) {
+  .Imagebox {
+    display: block;
+    .wrapper {
+      width: 100%;
+      .Image {
+        .text {
+          .content {
+            width: 100%;
+            padding: 0px 10px;
+          }
+        }
+      }
+    }
+  }
+}
+
+@media only screen and (max-width: 1299px) and (min-width: 993px) {
+  .Imagebox {
+    .wrapper {
+      .Image {
+        .text {
+          .content {
+            width: 100%;
+            padding: 0px 10px;
+          }
+        }
+      }
+    }
+  }
+}

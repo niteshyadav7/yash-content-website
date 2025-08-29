@@ -1,0 +1,62 @@
+.container {
+  display: block;
+  padding-top: 75px;
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 10px 0px;
+    flex-wrap: wrap;
+    a {
+      text-decoration: none;
+      font-size: 14px;
+      color: #000;
+      font-weight: 500;
+    }
+    span {
+      font-size: 14px;
+      color: #000;
+      font-weight: 400;
+    }
+  }
+  .wrapper {
+    width: 1200px;
+    margin: auto;
+    .divide {
+      display: flex;
+      justify-content: space-between;
+      padding-top: 30px;
+      padding: 10px 0px;
+      flex-wrap: wrap;
+    }
+  }
+}
+
+@media only screen and (max-width: 850px) and (min-width: 360px) {
+  .container {
+    .title {
+      padding-top: 65px;
+      h1 {
+        padding: 0px 10px;
+      }
+    }
+    .wrapper {
+      width: 100%;
+      padding: 0px 10px;
+    }
+  }
+}
+
+@media only screen and (max-width: 1299px) and (min-width: 851px) {
+  .container {
+    .title {
+      h1 {
+        padding: 0px 10px;
+      }
+    }
+    .wrapper {
+      width: 100%;
+      padding: 0px 10px;
+    }
+  }
+}

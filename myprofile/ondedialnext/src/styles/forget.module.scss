@@ -1,0 +1,154 @@
+.pageWrapper {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  background: url("https://images.unsplash.com/photo-1652045411480-a7b39faad577?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D")
+    no-repeat center center / cover;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  overflow-y: auto;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 1;
+}
+
+.textBlock {
+  z-index: 2;
+  text-align: center;
+  margin-bottom: 30px;
+  color: #fff;
+  position: relative;
+
+  .mainHeading {
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: #fff;
+  }
+
+  .subText {
+    font-size: 16px;
+    opacity: 0.9;
+    color: #fff;
+  }
+}
+
+.formContainer {
+  position: relative;
+  z-index: 2;
+  background: #ffffff;
+  padding: 40px 32px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 420px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.15);
+}
+
+.formTitle {
+  text-align: center;
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 28px;
+  color: #2c3e50;
+}
+
+.formGroup {
+  position: relative;
+  margin-bottom: 24px;
+
+  label {
+    position: absolute;
+    top: 15px;
+    left: 14px;
+    background: #f8f9fa;
+    color: #888;
+    font-size: 14px;
+    padding: 0 4px;
+    pointer-events: none;
+    transition: 0.2s ease;
+  }
+
+  .inputField {
+    width: 100%;
+    padding: 14px;
+    font-size: 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background-color: #f8f9fa;
+    transition: all 0.3s ease;
+
+    &:focus {
+      border-color: #0071bc;
+      background: #fff;
+      outline: none;
+    }
+
+    &:focus + label,
+    &:not(:placeholder-shown) + label {
+      top: -10px;
+      left: 10px;
+      font-size: 12px;
+      color: #0071bc;
+      background: #fff;
+    }
+  }
+}
+
+.submitButton {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(to right, #0071bc, #005fa3);
+  color: white;
+  font-size: 16px;
+  font-weight: 500;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: 0.3s ease;
+
+  &:hover {
+    background: linear-gradient(to right, #005fa3, #004f91);
+  }
+
+  &.loading {
+    opacity: 0.7;
+    pointer-events: none;
+    position: relative;
+  }
+
+  &.loading::after {
+    content: "";
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    border: 2px solid white;
+    border-top: 2px solid transparent;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.error {
+  color: #d63031;
+  font-size: 14px;
+  text-align: center;
+  margin-top: 10px;
+}

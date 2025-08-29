@@ -1,0 +1,378 @@
+.container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 99;
+  max-height: 0;
+  transition: 0.4s ease-in-out;
+  &.proBack {
+    background: #fff;
+    border-bottom: 1px solid #ddd;
+  }
+
+  &.stickyBack {
+    background: #fff;
+    backdrop-filter: saturate(180%) blur(20px);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    max-height: 100px;
+
+    .wrapper {
+      .header {
+        .headerleft {
+          button {
+            h2 {
+              color: #93a7ec;
+            }
+          }
+
+          .cityDrop {
+            button {
+              h3 {
+                color: #000;
+              }
+              i {
+                color: #666;
+              }
+            }
+          }
+
+          .logo {
+            a {
+              img {
+                filter: none;
+              }
+            }
+          }
+        }
+
+        .headerRight {
+          ul {
+            li {
+              &:last-child a {
+                background: #93a7ec;
+                border: 1px solid #93a7ec;
+                color: #fff;
+              }
+
+              a {
+                color: #000;
+
+                img {
+                  filter: none;
+                }
+
+                strong {
+                  opacity: 1;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .wrapper {
+    width: 1200px;
+    margin: auto;
+    .sidebar {
+      position: fixed;
+      left: -400px;
+      width: 400px;
+      height: 100vh;
+      background: #fff;
+      box-shadow: 6px 0 12px rgba(0, 0, 0, 0.08);
+      transition: left 0.4s ease-in-out, box-shadow 0.3s ease-in-out;
+      z-index: 100;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+
+      &.active {
+        left: 0;
+        box-shadow: 8px 0 20px rgba(0, 0, 0, 0.12);
+      }
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 0;
+
+      .headerleft {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: nowrap;
+        min-width: 0;
+        button {
+          background: none;
+          border: none;
+          cursor: pointer;
+          font-weight: 500;
+          h2 {
+            color: #fff;
+            cursor: pointer;
+            margin: 0;
+            padding: 0;
+            font-size: 30px;
+          }
+        }
+
+        .logo {
+          display: block;
+
+          a {
+            display: flex;
+            text-decoration: none;
+            align-items: center;
+            gap: 5px;
+            img {
+              filter: brightness(0) invert(1);
+            }
+            .icon {
+              border: solid 4px #93a7ec;
+              height: 40px;
+              width: 40px;
+              border-radius: 50%;
+              display: flex;
+              justify-content: center;
+              align-items: center;
+              gap: 10px;
+              i {
+                color: #93a7ec;
+              }
+            }
+            h2 {
+              font-size: 30px;
+              color: #93a7ec;
+              margin-top: 4px;
+              font-weight: 600;
+              span {
+                color: orange;
+              }
+            }
+          }
+        }
+
+        .cityDrop {
+          position: relative;
+          display: block;
+          cursor: pointer;
+          margin-left: 20px;
+
+          button {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+            text-transform: capitalize;
+            cursor: pointer;
+
+            h3 {
+              font-size: 15px;
+              color: #fff;
+              font-weight: 500;
+              margin: 0;
+              padding: 0;
+            }
+            i {
+              font-size: 15px;
+              color: #fff;
+              transition: 0.5s;
+
+              &:first-child {
+                font-size: 13px;
+              }
+
+              &.drop {
+                transform: rotate(180deg);
+              }
+            }
+          }
+        }
+      }
+
+      .headerRight {
+        display: block;
+
+        ul {
+          display: flex;
+          gap: 30px;
+          align-items: center;
+          list-style: none;
+          margin: 0;
+          padding: 0;
+
+          li {
+            padding: 5px 0;
+
+            &:last-child a {
+              background: rgb(249 250 251);
+              border: 1px solid rgb(249 250 251);
+              color: #444;
+              height: 40px;
+              width: 40px;
+              border-radius: 50%;
+              display: flex;
+              justify-content: center;
+              align-items: center;
+
+              i {
+                font-size: 22px;
+              }
+            }
+
+            a {
+              display: flex;
+              gap: 5px;
+              align-items: center;
+              text-decoration: none;
+              font-size: 16px;
+              color: #fff;
+              position: relative;
+
+              img {
+                width: 25px;
+                height: 25px;
+                object-fit: cover;
+                filter: brightness(0) invert(1);
+              }
+
+              strong {
+                position: absolute;
+                background: #93a7ec;
+                font-size: 10px;
+                font-weight: 500;
+                top: -12px;
+                color: #fff;
+                left: 50%;
+                transform: translateX(-50%);
+                padding: 0 10px;
+                border-radius: 4px;
+                text-transform: capitalize;
+                opacity: 0;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .borderLine {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: var(--progress, 0%);
+    height: 4px;
+    background: #93a7ec;
+  }
+}
+
+@media only screen and (max-width: 768px) and (min-width: 360px) {
+  .container {
+    display: block;
+    max-height: 100px;
+    background: #fff;
+    transition: none;
+
+    .wrapper {
+      width: 100%;
+      border-bottom: 1px solid #ddd;
+
+      .sidebar {
+        width: 300px;
+        left: -300px;
+      }
+
+      .header {
+        padding: 5px 10px;
+
+        .headerleft {
+          gap: 10px;
+          flex-wrap: nowrap; /* prevents wrapping of logo and other elements */
+          display: flex;
+          align-items: center;
+
+          .icon h2 {
+            color: #000;
+          }
+
+          .logo a {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+
+            .icon {
+              border-color: #93a7ec;
+              min-width: 40px;
+              height: 40px;
+              width: 40px;
+              display: flex;
+              justify-content: center;
+              align-items: center;
+
+              i {
+                color: #93a7ec;
+              }
+            }
+
+            h2 {
+              font-size: 20px;
+              color: #93a7ec;
+              margin: 0;
+              white-space: nowrap;
+            }
+          }
+
+          .cityDrop button {
+            h3 {
+              color: #000;
+              white-space: nowrap;
+              overflow: hidden;
+              text-overflow: ellipsis;
+              max-width: 100px;
+              display: inline-block;
+              vertical-align: middle;
+            }
+
+            i {
+              color: #000;
+            }
+          }
+        }
+
+        .headerRight ul li {
+          &:first-child a {
+            display: none;
+          }
+        }
+      }
+    }
+  }
+}
+
+@media only screen and (max-width: 992px) and (min-width: 769px) {
+  .container {
+    .wrapper {
+      width: 100%;
+      .header {
+        padding: 5px 10px;
+      }
+    }
+  }
+}
+
+@media only screen and (max-width: 1299px) and (min-width: 993px) {
+  .container {
+    .wrapper {
+      width: 100%;
+      .header {
+        padding: 5px 10px;
+      }
+    }
+  }
+}

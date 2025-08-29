@@ -4,7 +4,7 @@ import { fromSlug } from "@/utils";
 
 // ✅ Simple in-memory cache
 let cache = {};
-const CACHE_TTL = 30 * 60 * 1000; // 10 minutes
+const CACHE_TTL = 30 * 60 * 1000; // 30 minutes
 
 export async function getServerSideProps(context) {
   const { mainCategory } = context.params;
@@ -25,28 +25,47 @@ export async function getServerSideProps(context) {
   }
 
   try {
-    const res = await fetch("https://backend.onedialusa.com/api/listings", {
-      headers: { Connection: "keep-alive" },
-    });
+    // ✅ Fetch categories + listings in parallel
+    const [categoriesRes, listingsRes] = await Promise.all([
+      fetch("https://backend.onedialusa.com/api/categories"),
+      fetch("https://backend.onedialusa.com/api/listings", {
+        headers: { Connection: "keep-alive" },
+      }),
+    ]);
 
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    if (!categoriesRes.ok || !listingsRes.ok) {
+      throw new Error(`HTTP ${categoriesRes.status} / ${listingsRes.status}`);
+    }
 
-    const data = await res.json();
+    const categoriesData = await categoriesRes.json();
+    const listingsData = await listingsRes.json();
+
+    const categories = categoriesData?.categories ?? [];
+    const allListings = listingsData?.listings ?? [];
 
     // ✅ Filter listings by city & category
-    const filteredListings = (data?.listings || [])
+    const filteredListings = allListings
       .filter((item) => item.city_id === cityId)
       .filter(
         (item) =>
           item.category_name?.toLowerCase() === categoryName.toLowerCase()
       )
-      .map(({ slug, title, feature_image, address, id }) => ({
-        id,
-        slug,
-        title: title ?? "",
-        feature_image: feature_image ?? null,
-        address: address ?? "",
-      }));
+      .map((item) => {
+        const category = categories.find((c) => c.id === item.category_id);
+        const subcategory = category?.subcategories?.find(
+          (s) => s.id === item.subcategory_id
+        );
+
+        return {
+          id: item.id,
+          slug: item.slug,
+          title: item.title ?? "",
+          feature_image: item.feature_image ?? null,
+          address: item.address ?? "",
+          categoryName: category?.name || "",
+          subcategoryName: subcategory?.name || "",
+        };
+      });
 
     // ✅ Save in cache
     cache[mainCategory] = { timestamp: now, data: filteredListings };
@@ -69,10 +88,10 @@ export async function getServerSideProps(context) {
 
 export default function MainCategoryPage({ cityId, listings, mainCategory }) {
   return (
-      <CategoryMainFilter
-        slug={mainCategory}
-        cityId={cityId}
-        listings={listings}
-      />
+    <CategoryMainFilter
+      slug={mainCategory}
+      cityId={cityId}
+      listings={listings}
+    />
   );
 }

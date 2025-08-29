@@ -1,7 +1,6 @@
 import React, { memo } from "react";
 import dynamic from "next/dynamic";
 import { NextSeo } from "next-seo";
-import axios from "axios";
 import { useCanonical } from "@/libs/useCanonical";
 
 // Lazy-load ListingLanding to reduce SSR JS blocking
@@ -10,9 +9,26 @@ const ListingLandingDynamic = dynamic(
   { ssr: false }
 );
 
-// Simple in-memory cache for listings
-let listingCache = {};
-const CACHE_TTL = 30 * 60 * 1000; // 10 minutes
+// ✅ Simple in-memory cache (same pattern as ListingPages)
+let cache = {};
+const CACHE_TTL = 30 * 60 * 1000; // 30 minutes
+
+// ✅ Utility: fast fetch with timeout
+async function fetchWithTimeout(url, timeout = 20000) {
+  const controller = new AbortController();
+  const id = setTimeout(() => controller.abort(), timeout);
+
+  try {
+    const res = await fetch(url, { signal: controller.signal });
+    clearTimeout(id);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return await res.json();
+  } catch (err) {
+    clearTimeout(id);
+    console.error("❌ API failed:", url, err.message);
+    return null;
+  }
+}
 
 const ListingPage = ({ listing, slug }) => {
   const canonical = useCanonical();
@@ -21,7 +37,7 @@ const ListingPage = ({ listing, slug }) => {
     return <div className="mt-14 text-center">No data found.</div>;
   }
 
-  // ✅ Prepare safe SEO values
+  // ✅ SEO safe values
   const seoTitle = listing?.title?.trim() || "Business Listing | OneDialUSA";
   const seoDescription =
     listing?.description && listing.description.trim().length > 0
@@ -67,24 +83,43 @@ export async function getServerSideProps(context) {
   const { slug } = context.params;
   const now = Date.now();
 
-  if (listingCache[slug] && now - listingCache[slug].timestamp < CACHE_TTL) {
-    return { props: { listing: listingCache[slug].data, slug } };
+  // ✅ Serve from cache if fresh
+  if (cache[slug] && now - cache[slug].timestamp < CACHE_TTL) {
+    return { props: { slug, listing: cache[slug].data } };
   }
 
   try {
-    const res = await axios.get(
-      `https://backend.onedialusa.com/api/listings/${slug}`
-    );
-    const listing = res.data?.listing || null;
+    // ✅ Fetch categories + listing in parallel
+    const [categoriesData, listingData] = await Promise.all([
+      fetchWithTimeout("https://backend.onedialusa.com/api/categories"),
+      fetchWithTimeout(`https://backend.onedialusa.com/api/listings/${slug}`),
+    ]);
 
-    if (listing) {
-      listingCache[slug] = { timestamp: now, data: listing };
+    const categories = categoriesData?.categories ?? [];
+    const listingRaw = listingData?.listing || null;
+
+    let listing = null;
+    if (listingRaw) {
+      const category = categories.find((c) => c.id === listingRaw.category_id);
+      const subcategory = category?.subcategories?.find(
+        (s) => s.id === listingRaw.subcategory_id
+      );
+
+      // ✅ Attach names
+      listing = {
+        ...listingRaw,
+        categoryName: category?.name || "",
+        subcategoryName: subcategory?.name || "",
+      };
+
+      // ✅ Cache
+      cache[slug] = { timestamp: now, data: listing };
     }
 
-    return { props: { listing, slug } };
+    return { props: { slug, listing } };
   } catch (error) {
-    console.error("Error fetching listing:", error.message);
-    return { props: { listing: null, slug } };
+    console.error("❌ Failed to fetch listing:", error.message);
+    return { props: { slug, listing: null } };
   }
 }
 

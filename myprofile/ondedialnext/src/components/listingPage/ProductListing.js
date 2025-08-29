@@ -22,6 +22,15 @@ const ProductListing = ({ cityId, listings, categoryName }) => {
   const [selectedVerified, setSelectedVerified] = useState(false);
   const [sortOption, setSortOption] = useState("default");
 
+  // ✅ Reset all filters
+  const resetFilters = () => {
+    setSelectedCategory("All");
+    setSelectedSubCategory("All");
+    setSelectedPremium(false);
+    setSelectedVerified(false);
+    setSortOption("default");
+  };
+
   // Fetch categories
   const { data, loading, error } = useFetch(
     "https://backend.onedialusa.com/api/categories"
@@ -178,16 +187,12 @@ const ProductListing = ({ cityId, listings, categoryName }) => {
                     selectedCategory === "All" &&
                     selectedSubCategory === "All" &&
                     !selectedPremium &&
-                    !selectedVerified
+                    !selectedVerified &&
+                    sortOption === "default"
                       ? "bg-blue-500 text-white"
                       : "bg-white"
                   }`}
-                  onClick={() => {
-                    setSelectedCategory("All");
-                    setSelectedSubCategory("All");
-                    setSelectedPremium(false);
-                    setSelectedVerified(false);
-                  }}
+                  onClick={resetFilters}
                 >
                   All
                 </span>
@@ -196,6 +201,7 @@ const ProductListing = ({ cityId, listings, categoryName }) => {
                 <CategoryDropdown
                   label="Category"
                   options={["All", ...categoryNames]}
+                  selected={selectedCategory} // ✅ controlled
                   onSelect={handleCategoryChange}
                 />
 
@@ -204,6 +210,7 @@ const ProductListing = ({ cityId, listings, categoryName }) => {
                   <CategoryDropdown
                     label="Sub Category"
                     options={["All", ...subCategories]}
+                    selected={selectedSubCategory} // ✅ controlled
                     onSelect={handleSubCategoryChange}
                   />
                 )}

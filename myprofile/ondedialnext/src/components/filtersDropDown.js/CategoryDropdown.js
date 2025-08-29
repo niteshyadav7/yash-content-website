@@ -1,20 +1,24 @@
 import React, { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 
-const CategoryDropdown = ({ options = [], label = "Category", onSelect }) => {
+const CategoryDropdown = ({
+  options = [],
+  label = "Category",
+  selected, // ✅ comes from parent
+  onSelect,
+}) => {
   const [isOpen, setIsOpen] = useState(false);
-  const [selected, setSelected] = useState(label);
   const [highlightedIndex, setHighlightedIndex] = useState(-1);
   const [dropdownPosition, setDropdownPosition] = useState({
     top: 0,
     left: 0,
     minWidth: 0,
   });
+
   const buttonRef = useRef(null);
   const dropdownRef = useRef(null);
 
   const handleSelect = (option) => {
-    setSelected(option);
     setIsOpen(false);
     setHighlightedIndex(-1);
     if (onSelect) onSelect(option);
@@ -116,14 +120,15 @@ const CategoryDropdown = ({ options = [], label = "Category", onSelect }) => {
   return (
     <>
       <button
-        ref={buttonRef}
-        onClick={() => setIsOpen(!isOpen)}
-        onKeyDown={handleKeyDown}
-        className="text-sm px-3 py-2 border border-gray-400 rounded bg-white cursor-pointer flex items-center justify-between w-full sm:w-auto"
-      >
-        {selected}
-        <i className={`fa-solid fa-chevron-${isOpen ? "up" : "down"} ml-2`}></i>
-      </button>
+  ref={buttonRef}
+  onClick={() => setIsOpen(!isOpen)}
+  onKeyDown={handleKeyDown}
+  className="text-sm px-3 py-2 border border-gray-400 rounded bg-white cursor-pointer flex items-center justify-between w-full sm:w-auto"
+>
+  {/* ✅ Show label if value is "All" */}
+  {selected === "All" ? label : selected || label}
+  <i className={`fa-solid fa-chevron-${isOpen ? "up" : "down"} ml-2`}></i>
+</button>
       {dropdownPortal}
     </>
   );

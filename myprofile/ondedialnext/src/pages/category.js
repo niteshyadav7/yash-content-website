@@ -10,7 +10,7 @@ const CACHE_TTL = 30 * 60 * 1000; // 60 minutes
 let inflight = null;
 
 // ✅ Fast fetch with timeout
-async function fetchWithTimeout(url, timeout = 7000) {
+async function fetchWithTimeout(url, timeout = 15000) {
   const controller = new AbortController();
   const id = setTimeout(() => controller.abort(), timeout);
 
@@ -26,6 +26,16 @@ async function fetchWithTimeout(url, timeout = 7000) {
   }
 }
 
+// ✅ Add retry wrapper
+async function fetchWithRetry(url, retries = 3, timeout = 15000) {
+  for (let i = 0; i < retries; i++) {
+    const data = await fetchWithTimeout(url, timeout);
+    if (data) return data;
+    console.warn(`⚠️ Retry ${i + 1}/${retries} for ${url}`);
+  }
+  return null;
+}
+
 const CategoryPage = ({ categories }) => {
   const canonicalUrl = useCanonical("/category"); // ✅ automatic canonical
 
@@ -34,10 +44,10 @@ const CategoryPage = ({ categories }) => {
       <NextSeo
         title="Explore Categories - One Dial"
         description="Browse all business categories and subcategories on One Dial to find local services, products, and listings that suit your needs."
-        canonical={canonicalUrl} // ✅ automatic
+        canonical={canonicalUrl}
         openGraph={{
           type: "website",
-          url: canonicalUrl, // ✅ automatic
+          url: canonicalUrl,
           title: "Explore Categories - One Dial",
           description:
             "Browse all business categories and subcategories on One Dial to find local services, products, and listings that suit your needs.",
@@ -75,13 +85,19 @@ export async function getStaticProps() {
 
   inflight = (async () => {
     try {
-      // Fetch categories & lightweight listings
+      // Fetch with retry + longer timeout
       const [categoriesData, listingsData] = await Promise.all([
-        fetchWithTimeout("https://backend.onedialusa.com/api/categories"),
-        fetchWithTimeout(
+        fetchWithRetry("https://backend.onedialusa.com/api/categories"),
+        fetchWithRetry(
           "https://backend.onedialusa.com/api/listings?fields=id,category_id,subcategory_id,city_id,name"
         ),
       ]);
+
+      // Graceful fallback
+      if (!categoriesData) {
+        console.warn("⚠️ No categories data received");
+        return { props: { categories: [] }, revalidate: 300 };
+      }
 
       const listings = (listingsData?.listings ?? []).filter(
         (l) => l.city_id === 6267
@@ -101,7 +117,6 @@ export async function getStaticProps() {
               id: sub.id,
               name: sub.name,
               slug: sub.slug,
-              // ✅ Keep only minimal info for faster payload
               listings: listings
                 .filter((l) => l.subcategory_id === sub.id)
                 .slice(0, 10),

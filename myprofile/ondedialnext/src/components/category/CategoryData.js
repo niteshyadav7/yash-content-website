@@ -9,6 +9,7 @@ const CategoryData = ({ categories }) => {
   const [searchTerm, setSearchTerm] = useState("");
   const [filteredCategory, setFilteredCategory] = useState([]);
   const [loading, setLoading] = useState(true);
+  console.log(categories);
 
   useEffect(() => {
     const timer = setTimeout(() => setLoading(false), 1000);

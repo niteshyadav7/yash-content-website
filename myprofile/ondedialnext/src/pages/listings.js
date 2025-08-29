@@ -7,38 +7,69 @@ import { useCanonical } from "@/libs/useCanonical";
 let cache = {};
 const CACHE_TTL = 60 * 30 * 1000; // 30 minutes
 
+// ✅ Utility: fast fetch with timeout
+async function fetchWithTimeout(url, timeout = 20000) {
+  const controller = new AbortController();
+  const id = setTimeout(() => controller.abort(), timeout);
+
+  try {
+    const res = await fetch(url, { signal: controller.signal });
+    clearTimeout(id);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return await res.json();
+  } catch (err) {
+    clearTimeout(id);
+    console.error("❌ API failed:", url, err.message);
+    return null;
+  }
+}
+
 export async function getServerSideProps() {
   const cityId = 6267;
   const now = Date.now();
 
-  // Check cache
-  if (cache.listings && now - cache.listings.timestamp < CACHE_TTL) {
-    return { props: { cityId, listings: cache.listings.data } };
+  // ✅ Serve from cache if fresh
+  if (cache.listings && now - cache.timestamp < CACHE_TTL) {
+    return { props: { cityId, listings: cache.listings } };
   }
 
   try {
-    const res = await fetch("https://backend.onedialusa.com/api/listings", {
-      headers: { Connection: "keep-alive" },
-    });
-    const data = await res.json();
+    // Fetch categories and listings in parallel
+    const [categoriesData, listingsData] = await Promise.all([
+      fetchWithTimeout("https://backend.onedialusa.com/api/categories"),
+      fetchWithTimeout("https://backend.onedialusa.com/api/listings"),
+    ]);
 
-    // Only pick required fields + filter city
-    const filteredListings = (data?.listings || [])
-      .filter((item) => item.city_id === cityId)
-      .map(({ slug, title, feature_image, address }) => ({
-        slug,
-        title,
-        feature_image,
-        address,
-      }));
+    const categories = categoriesData?.categories ?? [];
+    const listings = (listingsData?.listings ?? []).filter(
+      (l) => l.city_id === cityId
+    );
+
+    // ✅ Attach direct names (category + subcategory) to each listing
+    const listingsWithNames = listings.map((l) => {
+      const category = categories.find((c) => c.id === l.category_id);
+      const subcategory = category?.subcategories?.find(
+        (s) => s.id === l.subcategory_id
+      );
+
+      return {
+        slug: l.slug,
+        title: l.title,
+        feature_image: l.feature_image,
+        address: l.address,
+        categoryName: category?.name || "",
+        subcategoryName: subcategory?.name || "",
+      };
+    });
 
     // ✅ Remove duplicates by slug
     const uniqueListings = Array.from(
-      new Map(filteredListings.map((item) => [item.slug, item])).values()
+      new Map(listingsWithNames.map((item) => [item.slug, item])).values()
     );
 
-    // Save in cache
-    cache.listings = { timestamp: now, data: uniqueListings };
+    // Cache result
+    cache.listings = uniqueListings;
+    cache.timestamp = now;
 
     return { props: { cityId, listings: uniqueListings } };
   } catch (error) {

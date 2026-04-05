@@ -1,0 +1,13 @@
+table,
+thead,
+tbody,
+th,
+td {
+  border: 2px solid black;
+}
+
+table {
+  width: 100%;
+  text-align: center;
+  border-collapse: collapse;
+}

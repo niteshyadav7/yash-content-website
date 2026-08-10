@@ -1,0 +1,257 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ThemeToggleButton from './ThemeToggleButton.astro';
+import Footer from './Footer.astro';
+import { SITE_METADATA } from '../config';
+
+interface StoryProps {
+	slug: string;
+	title: string;
+	source: string;
+	url: string;
+	why_read?: string;
+	authors: string[];
+	image?: string;
+	interest_score?: number;
+	comments?: string;
+	section?: string;
+	depth_score?: number;
+	novelty_score?: number;
+	utility_score?: number;
+
+	company_name?: string;
+	ticker?: string;
+	coverage_type?: 'listed' | 'unlisted' | 'macro';
+	exchange_or_market?: string;
+	country?: string;
+	event_type?: string;
+	sentiment?: 'bullish' | 'bearish' | 'neutral' | 'volatile';
+	sentiment_score?: number;
+	verified_sources_count?: number;
+	is_verified?: boolean;
+	key_financials?: string;
+	peer_impacts?: string[];
+	Content: any;
+}
+
+interface Props {
+	day: string;
+	stories: StoryProps[];
+	issue: number;
+	totalIssues: number;
+	prevDay: string | null;
+	nextDay: string | null;
+	allDays: { day: string; label: string }[];
+	isHomepage?: boolean;
+}
+
+const { day, stories, issue, totalIssues, prevDay, nextDay, allDays, isHomepage = false } = Astro.props;
+
+const images = import.meta.glob('/src/content/stories/**/*.{png,jpg,jpeg,svg,webp}', { eager: true });
+
+function resolveImage(story: StoryProps, day: string) {
+	if (!story.image) return null;
+	if (story.image.startsWith('/')) {
+		return "https://tdd-edge.b-cdn.net/" + story.image;
+	}
+	const key = `/src/content/stories/${day}/${story.image}`;
+	const imageModule = images[key] as { default: { src: string } } | undefined;
+	return imageModule?.default?.src || null;
+}
+
+const label = new Date(`${day}T00:00:00`).toLocaleDateString('en-US', {
+	weekday: 'long',
+	year: 'numeric',
+	month: 'long',
+	day: 'numeric',
+});
+
+function sourceLabelFor(story: StoryProps) {
+	if (story.exchange_or_market) {
+		return story.exchange_or_market;
+	}
+	return story.source.toUpperCase();
+}
+---
+
+<Layout title={`${SITE_METADATA.name} | ${label}`}>
+	<div class="page-container page-container--with-rail">
+		<!-- Rail Navigation -->
+		<aside class="edition-rail">
+			{prevDay ? (
+				<a href={isHomepage ? `/archive/${prevDay}` : `/${prevDay}`} class="rail-btn" data-tooltip="Previous Issue">
+					‹
+				</a>
+			) : (
+				<button class="rail-btn" disabled>‹</button>
+			)}
+
+			<div class="rail-divider"></div>
+
+			<div class="rail-date-picker" data-tooltip="Select Edition Date">
+				<span class="rail-date-icon">📅</span>
+				<select class="edition-date-select" id="edition-date-select">
+					{allDays.map((d) => (
+						<option value={d.day} selected={d.day === day}>
+							{d.label}
+						</option>
+					))}
+				</select>
+			</div>
+
+			<div class="rail-divider"></div>
+
+			{nextDay ? (
+				<a href={isHomepage ? `/archive/${nextDay}` : `/${nextDay}`} class="rail-btn" data-tooltip="Next Issue">
+					›
+				</a>
+			) : (
+				<button class="rail-btn" disabled>›</button>
+			)}
+		</aside>
+
+		<!-- Main Newspaper Sheet -->
+		<main class="newspaper-sheet">
+			<header class="masthead">
+				<div class="masthead-eyebrow">
+					<div class="masthead-eyebrow-left">
+						<a href="#" class="masthead-eyebrow-link">hld.dev</a>
+					</div>
+					<div class="masthead-eyebrow-center-group">
+						{prevDay && (
+							<a href={isHomepage ? `/archive/${prevDay}` : `/${prevDay}`} class="masthead-nav-btn" aria-label="Previous Day">
+								‹
+							</a>
+						)}
+						<span class="masthead-eyebrow-center">{label.toUpperCase()}</span>
+						{nextDay && (
+							<a href={isHomepage ? `/archive/${nextDay}` : `/${nextDay}`} class="masthead-nav-btn" aria-label="Next Day">
+								›
+							</a>
+						)}
+					</div>
+					<div class="masthead-eyebrow-right">
+						<span>{stories.length} {stories.length === 1 ? 'TOPIC' : 'TOPICS'}</span>
+						<ThemeToggleButton />
+					</div>
+				</div>
+
+				<h1 class="masthead-name">{SITE_METADATA.name}</h1>
+				<p class="masthead-tagline">{SITE_METADATA.tagline}</p>
+				<hr class="masthead-rule-thick" />
+			</header>
+
+			<!-- Stories Columns -->
+			<div class="newspaper-columns">
+				{stories.map((story, index) => {
+					const isLead = index === 0;
+					const imageUrl = resolveImage(story, day);
+					return (
+						<article class={`story ${isLead ? 'is-lead' : ''}`} data-source={story.source?.toLowerCase()} data-score={story.interest_score || 0}>
+							<h2 class="story-headline">
+								<a href={story.url} target="_blank" rel="noopener noreferrer">
+									{story.title}
+								</a>
+							</h2>
+
+							{imageUrl && (
+								<div class="story-image-wrapper">
+									<img src={imageUrl} alt={story.title} class="story-featured-image is-zoomable" loading="lazy" />
+								</div>
+							)}
+
+							<div class="story-body">
+								<story.Content />
+							</div>
+
+							<!-- Lesson / Phase End Star Divider -->
+							<div class="lesson-end-divider" aria-hidden="true">
+								<span class="divider-line"></span>
+								<span class="divider-stars">✦ &nbsp; ✦ &nbsp; ✦</span>
+								<span class="divider-line"></span>
+							</div>
+						</article>
+					);
+				})}
+			</div>
+
+			<Footer />
+		</main>
+	</div>
+</Layout>
+
+<script is:inline>
+	document.addEventListener('DOMContentLoaded', () => {
+		const select = document.getElementById('edition-date-select');
+		if (select) {
+			select.addEventListener('change', (e) => {
+				const val = e.target.value;
+				if (val) {
+					window.location.href = `/${val}`;
+				}
+			});
+		}
+	});
+</script>
+
+<style>
+	.peer-label {
+		font-weight: 700;
+		color: var(--text-muted);
+	}
+	.peer-pill {
+		font-family: var(--font-mono, monospace);
+		color: var(--text-main);
+		background: var(--bg-well);
+		padding: 0.1rem 0.35rem;
+		border-radius: 3px;
+	}
+
+	.story-image-wrapper {
+		position: relative;
+		width: 100%;
+		max-width: 560px;
+		height: auto;
+		aspect-ratio: 560 / 418;
+		overflow: hidden;
+		border-radius: 4px;
+		margin: 1em 0;
+		background-color: var(--bg-sheet-alt);
+	}
+
+	.story-featured-image {
+		width: 100%;
+		height: auto;
+		aspect-ratio: 560 / 418;
+		display: block;
+		border-radius: 4px;
+		cursor: zoom-in;
+		filter: contrast(1.08) brightness(1.02);
+		transition: filter 0.4s ease, opacity 0.4s ease;
+	}
+
+	@media (min-width: 720px) {
+		.story.is-lead:has(.story-image-wrapper) {
+			display: grid;
+			grid-template-columns: 1fr 1.2fr;
+			grid-auto-flow: row dense;
+			column-gap: 2rem;
+		}
+
+		.story.is-lead:has(.story-image-wrapper) .stock-badges-row,
+		.story.is-lead:has(.story-image-wrapper) .story-byline,
+		.story.is-lead:has(.story-image-wrapper) .story-headline {
+			grid-column: 1 / span 2;
+		}
+
+		.story.is-lead:has(.story-image-wrapper) .story-image-wrapper {
+			grid-column: 1;
+			margin: 0;
+		}
+
+		.story.is-lead:has(.story-image-wrapper) .story-body {
+			grid-column: 2;
+			column-count: 1 !important;
+		}
+	}
+</style>
